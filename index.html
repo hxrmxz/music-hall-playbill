@@ -974,14 +974,14 @@
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="font-serifHeading text-base font-bold text-parchment-ink">1. Golden Note Catch</h3>
-            <div class="flex flex-wrap items-center gap-1" role="group" aria-label="Catch Game Difficulty">
-              <button type="button" data-catch-diff="easy" class="catch-diff-btn pixel-btn bg-brass-base px-2 py-0.5 font-mono text-[10px] font-bold text-velvet-dark cursor-pointer">Easy</button>
-              <button type="button" data-catch-diff="medium" class="catch-diff-btn pixel-btn bg-velvet-rich px-2 py-0.5 font-mono text-[10px] font-bold text-parchment-light cursor-pointer">Med</button>
-              <button type="button" data-catch-diff="hard" class="catch-diff-btn pixel-btn bg-velvet-rich px-2 py-0.5 font-mono text-[10px] font-bold text-parchment-light cursor-pointer">Hard</button>
-              <button type="button" data-catch-diff="mystery" class="catch-diff-btn pixel-btn bg-velvet-rich px-2 py-0.5 font-mono text-[10px] font-bold text-brass-pale cursor-pointer">???</button>
+              <div class="flex flex-wrap items-center gap-1" role="group" aria-label="Catch Game Difficulty">
+                <button type="button" data-catch-diff="easy" class="catch-diff-btn pixel-btn bg-brass-base px-2 py-0.5 font-mono text-[10px] font-bold text-velvet-dark cursor-pointer">Easy</button>
+                <button type="button" data-catch-diff="medium" class="catch-diff-btn pixel-btn bg-velvet-rich px-2 py-0.5 font-mono text-[10px] font-bold text-parchment-light cursor-pointer">Med</button>
+                <button type="button" data-catch-diff="hard" class="catch-diff-btn pixel-btn bg-velvet-rich px-2 py-0.5 font-mono text-[10px] font-bold text-parchment-light cursor-pointer">Hard</button>
+                <button type="button" data-catch-diff="mystery" class="catch-diff-btn pixel-btn bg-velvet-rich px-2 py-0.5 font-mono text-[10px] font-bold text-brass-pale cursor-pointer">???</button>
+              </div>
             </div>
-          </div>
-          <p class="text-sm text-parchment-muted mt-1">
+            <p class="text-sm text-parchment-muted mt-1">
               Catch golden notes, double-beamed 16ths (+25), and star notes (+40)—dodge the red <strong>X</strong> discord hazards! (3 lives)
             </p>
 
@@ -1010,14 +1010,14 @@
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="font-serifHeading text-base font-bold text-parchment-ink">2. Mini Conductor Rhythm Tap</h3>
-            <div class="flex flex-wrap items-center gap-1" role="group" aria-label="Rhythm Game Difficulty">
-              <button type="button" data-rhythm-diff="easy" class="rhythm-diff-btn pixel-btn bg-brass-base px-2 py-0.5 font-mono text-[10px] font-bold text-velvet-dark cursor-pointer">Easy</button>
-              <button type="button" data-rhythm-diff="medium" class="rhythm-diff-btn pixel-btn bg-velvet-rich px-2 py-0.5 font-mono text-[10px] font-bold text-parchment-light cursor-pointer">Med</button>
-              <button type="button" data-rhythm-diff="hard" class="rhythm-diff-btn pixel-btn bg-velvet-rich px-2 py-0.5 font-mono text-[10px] font-bold text-parchment-light cursor-pointer">Hard</button>
-              <button type="button" data-rhythm-diff="mystery" class="rhythm-diff-btn pixel-btn bg-velvet-rich px-2 py-0.5 font-mono text-[10px] font-bold text-brass-pale cursor-pointer">&gt;???</button>
+              <div class="flex flex-wrap items-center gap-1" role="group" aria-label="Rhythm Game Difficulty">
+                <button type="button" data-rhythm-diff="easy" class="rhythm-diff-btn pixel-btn bg-brass-base px-2 py-0.5 font-mono text-[10px] font-bold text-velvet-dark cursor-pointer">Easy</button>
+                <button type="button" data-rhythm-diff="medium" class="rhythm-diff-btn pixel-btn bg-velvet-rich px-2 py-0.5 font-mono text-[10px] font-bold text-parchment-light cursor-pointer">Med</button>
+                <button type="button" data-rhythm-diff="hard" class="rhythm-diff-btn pixel-btn bg-velvet-rich px-2 py-0.5 font-mono text-[10px] font-bold text-parchment-light cursor-pointer">Hard</button>
+                <button type="button" data-rhythm-diff="mystery" class="rhythm-diff-btn pixel-btn bg-velvet-rich px-2 py-0.5 font-mono text-[10px] font-bold text-brass-pale cursor-pointer">&gt;???</button>
+              </div>
             </div>
-          </div>
-          <p class="text-sm text-parchment-muted mt-1">
+            <p class="text-sm text-parchment-muted mt-1">
               Tap the 4 brass bells (or keys <strong>D, F, J, K</strong>) right as the glowing beat reaches the target bar! (Max 60s)
             </p>
 
@@ -1174,9 +1174,14 @@
 
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="font-mono text-[11px] text-parchment-muted">420 × 260px Playbill Sketch</span>
-        <button id="btn-inspect-download" type="button" class="pixel-btn bg-brass-base px-4 py-2 font-serifHeading text-xs font-bold text-velvet-dark cursor-pointer">
-          Download PNG
-        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-inspect-delete" type="button" class="hidden pixel-btn bg-velvet-crimson px-3 py-2 font-mono text-xs font-bold text-brass-pale cursor-pointer">
+            Delete Pin
+          </button>
+          <button id="btn-inspect-download" type="button" class="pixel-btn bg-brass-base px-4 py-2 font-serifHeading text-xs font-bold text-velvet-dark cursor-pointer">
+            Download PNG
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -2087,7 +2092,7 @@
       const btnStartCatch = document.getElementById('btn-start-catch');
 
       const CATCH_DIFFICULTIES = {
-        easy: { spawnRate: 0.026, baseVy: 1.35, randVy: 0.75, hazardChance: 0.08, burstChance: 0, ragebait: false },
+        easy: { spawnRate: 0.036, baseVy: 1.75, randVy: 0.95, hazardChance: 0.13, burstChance: 0.04, ragebait: false },
         medium: { spawnRate: 0.062, baseVy: 2.8, randVy: 1.6, hazardChance: 0.22, burstChance: 0.12, ragebait: false },
         hard: { spawnRate: 0.145, baseVy: 5.1, randVy: 2.3, hazardChance: 0.26, burstChance: 0.45, ragebait: false },
         mystery: { spawnRate: 0.26, baseVy: 6.4, randVy: 3.1, hazardChance: 0.34, burstChance: 0.72, ragebait: true }
@@ -2246,6 +2251,57 @@
         }
       }
 
+      // Draw each falling note or red discord hazard in Golden Note Catch
+      function drawCatchItem(ctx, n) {
+        ctx.save();
+        const px = Math.round(n.x);
+        const py = Math.round(n.y);
+        if (n.kind === 'hazardX') {
+          ctx.fillStyle = '#fb7185';
+          const arm = [
+            [-8, -8], [-6, -6], [-4, -4], [-2, -2], [2, 2], [4, 4], [6, 6], [8, 8],
+            [8, -8], [6, -6], [4, -4], [2, -2], [-2, 2], [-4, 4], [-6, 6], [-8, 8]
+          ];
+          arm.forEach(([dx, dy]) => {
+            ctx.fillRect(px + dx - 1, py + dy - 1, 3, 3);
+          });
+        } else if (n.kind === 'star') {
+          // Pixelated pink sparkle star
+          ctx.fillStyle = '#f472b6';
+          ctx.fillRect(px - 2, py - 10, 4, 20);
+          ctx.fillRect(px - 10, py - 2, 20, 4);
+          ctx.fillRect(px - 6, py - 6, 4, 4);
+          ctx.fillRect(px + 2, py - 6, 4, 4);
+          ctx.fillRect(px - 6, py + 2, 4, 4);
+          ctx.fillRect(px + 2, py + 2, 4, 4);
+          ctx.fillStyle = '#fbcfe8';
+          ctx.fillRect(px - 2, py - 2, 4, 4);
+        } else if (n.kind === 'sixteenth') {
+          // Pixelated blue double-beamed sixteenth notes
+          ctx.fillStyle = '#60a5fa';
+          ctx.fillRect(px - 11, py + 2, 7, 5);
+          ctx.fillRect(px + 3, py + 2, 7, 5);
+          ctx.fillRect(px - 6, py - 10, 2, 15);
+          ctx.fillRect(px + 8, py - 10, 2, 15);
+          ctx.fillRect(px - 6, py - 10, 16, 3);
+          ctx.fillRect(px - 6, py - 5, 16, 3);
+          ctx.fillStyle = '#93c5fd';
+          ctx.fillRect(px - 9, py + 3, 3, 2);
+          ctx.fillRect(px + 5, py + 3, 3, 2);
+        } else {
+          // Pixelated gold eighth note
+          ctx.fillStyle = '#f7dc7c';
+          ctx.fillRect(px - 5, py + 2, 8, 6);
+          ctx.fillRect(px - 3, py + 1, 4, 8);
+          ctx.fillRect(px + 1, py - 10, 2, 15);
+          ctx.fillRect(px + 3, py - 10, 6, 3);
+          ctx.fillRect(px + 5, py - 7, 4, 2);
+          ctx.fillStyle = '#fff1b8';
+          ctx.fillRect(px - 3, py + 3, 3, 2);
+        }
+        ctx.restore();
+      }
+
       function loopCatchGame() {
         if (catchCanvas && catchCtx) {
           const w = catchCanvas.width;
@@ -2317,13 +2373,17 @@
             }
           }
 
-          // Draw Velvet Top Hat Catcher
+          // Draw Velvet Top Hat Catcher (stepped pixel rectangles)
+          const hx = Math.round(hatX);
+          const hy = Math.round(h);
           catchCtx.fillStyle = '#d4af37';
-          catchCtx.fillRect(hatX - 24, h - 22, 48, 4);
+          catchCtx.fillRect(hx - 24, hy - 22, 48, 4);
           catchCtx.fillStyle = '#771024';
-          catchCtx.fillRect(hatX - 16, h - 36, 32, 14);
+          catchCtx.fillRect(hx - 16, hy - 36, 32, 14);
+          catchCtx.fillStyle = '#9d1a33';
+          catchCtx.fillRect(hx - 14, hy - 34, 8, 10);
           catchCtx.fillStyle = '#f7dc7c';
-          catchCtx.fillRect(hatX - 16, h - 26, 32, 3);
+          catchCtx.fillRect(hx - 16, hy - 26, 32, 3);
         }
         requestAnimationFrame(loopCatchGame);
       }
@@ -3004,7 +3064,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, onSnapshot, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'grand-music-hall-playbill';
     const rawConfig = typeof __firebase_config !== 'undefined' ? __firebase_config : null;
@@ -3026,6 +3086,40 @@
     const sketchAuthor = document.getElementById('sketch-author');
     const sketchCaption = document.getElementById('sketch-caption');
     const btnSubmitSketch = document.getElementById('btn-submit-sketch');
+    const btnInspectDelete = document.getElementById('btn-inspect-delete');
+    const OWN_PINS_STORAGE_KEY = 'hall_playbill_owned_pin_ids';
+
+    function getOwnedPinIds() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(OWN_PINS_STORAGE_KEY) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function rememberOwnedPinId(docId) {
+      if (!docId) return;
+      try {
+        const current = new Set(getOwnedPinIds());
+        current.add(docId);
+        localStorage.setItem(OWN_PINS_STORAGE_KEY, JSON.stringify(Array.from(current)));
+      } catch (_) {}
+    }
+
+    function forgetOwnedPinId(docId) {
+      if (!docId) return;
+      try {
+        const next = getOwnedPinIds().filter((id) => id !== docId);
+        localStorage.setItem(OWN_PINS_STORAGE_KEY, JSON.stringify(next));
+      } catch (_) {}
+    }
+
+    function canDeletePin(item, currentUid) {
+      if (!item || !item.id) return false;
+      if (currentUid && item.uid && item.uid === currentUid) return true;
+      return getOwnedPinIds().includes(item.id);
+    }
 
     function createStarterDoodle(kind) {
       const c = document.createElement('canvas');
@@ -3075,25 +3169,53 @@
       { author: 'Balcony Guest', caption: 'Royal Finale Crown Sketch', dataUrl: createStarterDoodle('crown-motif'), createdAt: 2 }
     ];
 
+    let activeDb = null;
+    let activeAuth = null;
+
+    async function deleteOwnPin(item) {
+      if (!item || !item.id || !activeDb) return;
+      try {
+        await deleteDoc(doc(activeDb, 'artifacts', appId, 'public', 'data', 'hall_sketches', item.id));
+        forgetOwnedPinId(item.id);
+        const inspectModal = document.getElementById('sketch-inspect-modal');
+        if (inspectModal) {
+          inspectModal.classList.add('hidden');
+          inspectModal.classList.remove('flex');
+        }
+        window.__inspectedSketchItem = null;
+        if (sketchFeedback) sketchFeedback.textContent = `Deleted "${item.caption || 'your sketch'}" from the hall wall.`;
+      } catch (err) {
+        console.error('Error deleting sketch:', err);
+        if (sketchFeedback) sketchFeedback.textContent = 'Could not delete sketch (check Firestore rules/connection).';
+      }
+    }
+
     function renderGlobalGallery(cloudItems) {
       if (!sketchGalleryGrid) return;
       const combined = [...cloudItems, ...starterSketches];
+      const currentUid = activeAuth && activeAuth.currentUser ? activeAuth.currentUser.uid : null;
       if (sketchCountBadge) sketchCountBadge.textContent = `${combined.length} Sketches`;
 
-      sketchGalleryGrid.innerHTML = combined.map((item, idx) => `
-        <div class="pixel-parchment-cream p-2.5 flex flex-col justify-between">
-          <img src="${item.dataUrl}" alt="Sketch by ${item.author}" class="w-full h-32 object-cover border-2 border-brass-dark cursor-pointer" data-idx="${idx}" />
-          <div class="mt-2 flex items-end justify-between gap-2">
-            <div class="min-w-0">
-              <strong class="block font-mono text-xs text-velvet-crimson truncate">${item.author}</strong>
-              <p class="font-mono text-[11px] text-parchment-ink truncate">${item.caption}</p>
+      sketchGalleryGrid.innerHTML = combined.map((item, idx) => {
+        const owned = canDeletePin(item, currentUid);
+        return `
+          <div class="pixel-parchment-cream p-2.5 flex flex-col justify-between">
+            <img src="${item.dataUrl}" alt="Sketch by ${item.author}" class="w-full h-32 object-cover border-2 border-brass-dark cursor-pointer" data-idx="${idx}" />
+            <div class="mt-2 flex items-end justify-between gap-2">
+              <div class="min-w-0">
+                <strong class="block font-mono text-xs text-velvet-crimson truncate">${item.author}</strong>
+                <p class="font-mono text-[11px] text-parchment-ink truncate">${item.caption}</p>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                ${owned ? `<button type="button" data-del-idx="${idx}" class="delete-sketch-btn pixel-btn bg-velvet-dark px-2 py-1 font-mono text-[10px] font-bold text-rose-300 cursor-pointer">Delete</button>` : ''}
+                <button type="button" data-inspect-idx="${idx}" class="inspect-sketch-btn pixel-btn bg-velvet-crimson px-2 py-1 font-mono text-[10px] font-bold text-brass-pale cursor-pointer">
+                  Inspect
+                </button>
+              </div>
             </div>
-            <button type="button" data-inspect-idx="${idx}" class="inspect-sketch-btn pixel-btn bg-velvet-crimson px-2 py-1 font-mono text-[10px] font-bold text-brass-pale shrink-0 cursor-pointer">
-              Inspect
-            </button>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
 
       const inspectModal = document.getElementById('sketch-inspect-modal');
       const inspectModalTitle = document.getElementById('inspect-modal-title');
@@ -3106,6 +3228,9 @@
         if (inspectModalTitle) inspectModalTitle.textContent = item.caption || 'Untitled Hall Sketch';
         if (inspectModalAuthor) inspectModalAuthor.textContent = `Pinned by ${item.author}`;
         if (inspectModalImg) inspectModalImg.src = item.dataUrl;
+        if (btnInspectDelete) {
+          btnInspectDelete.classList.toggle('hidden', !canDeletePin(item, currentUid));
+        }
         inspectModal.classList.remove('hidden');
         inspectModal.classList.add('flex');
       };
@@ -3115,6 +3240,15 @@
       });
       sketchGalleryGrid.querySelectorAll('.inspect-sketch-btn').forEach((btn) => {
         btn.addEventListener('click', () => openItem(combined[Number(btn.dataset.inspectIdx)]));
+      });
+      sketchGalleryGrid.querySelectorAll('.delete-sketch-btn').forEach((btn) => {
+        btn.addEventListener('click', () => deleteOwnPin(combined[Number(btn.dataset.delIdx)]));
+      });
+    }
+
+    if (btnInspectDelete) {
+      btnInspectDelete.addEventListener('click', () => {
+        deleteOwnPin(window.__inspectedSketchItem);
       });
     }
 
@@ -3140,6 +3274,8 @@
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
+        activeAuth = auth;
+        activeDb = db;
 
         if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
           await signInWithCustomToken(auth, __initial_auth_token);
@@ -3161,7 +3297,8 @@
                   author: String(d.author || 'Anonymous Guest').slice(0, 28),
                   caption: String(d.caption || 'Encore applause!').slice(0, 60),
                   dataUrl: d.dataUrl,
-                  createdAt: Number(d.createdAt || 0)
+                  createdAt: Number(d.createdAt || 0),
+                  uid: typeof d.uid === 'string' ? d.uid : null
                 });
               }
             });
@@ -3187,13 +3324,14 @@
             }
 
             try {
-              await addDoc(sketchesCol, {
+              const docRef = await addDoc(sketchesCol, {
                 author,
                 caption,
                 dataUrl,
                 createdAt: Date.now(),
                 uid: auth.currentUser.uid
               });
+              rememberOwnedPinId(docRef.id);
               if (sketchFeedback) sketchFeedback.textContent = `Pinned sketch by ${author} to the global hall wall!`;
             } catch (err) {
               console.error('Error pinning sketch:', err);
