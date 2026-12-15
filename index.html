@@ -1240,6 +1240,40 @@
   </footer>
 
   <script>
+    window.downloadSketchPng = async function downloadSketchPng(dataUrl, filename, feedbackEl) {
+      if (!dataUrl) return;
+      try {
+        const res = await fetch(dataUrl);
+        const blob = await res.blob();
+        const file = new File([blob], filename, { type: 'image/png' });
+
+        // Prefer native share sheet on touch/mobile devices when supported
+        const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+        if (isTouchDevice && navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: filename });
+          if (feedbackEl) feedbackEl.textContent = `Shared ${filename} — tap Save Image if prompted!`;
+          return;
+        }
+
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = filename;
+        a.rel = 'noopener';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+        if (feedbackEl) feedbackEl.textContent = `Downloading ${filename}...`;
+      } catch (_) {
+        const win = window.open(dataUrl, '_blank', 'noopener,noreferrer');
+        if (!win) {
+          window.location.href = dataUrl;
+        }
+        if (feedbackEl) feedbackEl.textContent = 'Opened image — press and hold to Save to Photos!';
+      }
+    };
+
     document.addEventListener('DOMContentLoaded', () => {
       /* ---------------------------------------------------------------------
          1. EXACT COMPETITION & RUBRIC DATA
@@ -2992,10 +3026,11 @@
       if (btnInspectDownload) {
         btnInspectDownload.addEventListener('click', () => {
           if (!inspectedItem) return;
-          const a = document.createElement('a');
-          a.href = inspectedItem.dataUrl;
-          a.download = `playbill-sketch-${inspectedItem.author.replace(/\s+/g, '_')}.png`;
-          a.click();
+          window.downloadSketchPng(
+            inspectedItem.dataUrl,
+            `playbill-sketch-${inspectedItem.author.replace(/\s+/g, '_')}.png`,
+            sketchFeedback
+          );
         });
       }
 
@@ -3051,10 +3086,11 @@
       if (btnDownloadSketch) {
         btnDownloadSketch.addEventListener('click', () => {
           if (!sketchCanvas) return;
-          const a = document.createElement('a');
-          a.href = sketchCanvas.toDataURL('image/png');
-          a.download = 'music-hall-doodle.png';
-          a.click();
+          window.downloadSketchPng(
+            sketchCanvas.toDataURL('image/png'),
+            'music-hall-doodle.png',
+            sketchFeedback
+          );
         });
       }
     });
@@ -3257,10 +3293,15 @@
       btnInspectDownload.addEventListener('click', () => {
         const item = window.__inspectedSketchItem;
         if (!item) return;
-        const a = document.createElement('a');
-        a.href = item.dataUrl;
-        a.download = `playbill-sketch-${String(item.author || 'guest').replace(/\s+/g, '_')}.png`;
-        a.click();
+        const fname = `playbill-sketch-${String(item.author || 'guest').replace(/\s+/g, '_')}.png`;
+        if (typeof window.downloadSketchPng === 'function') {
+          window.downloadSketchPng(item.dataUrl, fname, sketchFeedback);
+        } else {
+          const a = document.createElement('a');
+          a.href = item.dataUrl;
+          a.download = fname;
+          a.click();
+        }
       });
     }
 
