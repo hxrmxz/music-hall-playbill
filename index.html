@@ -416,6 +416,95 @@
       animation: chefCatPop 2.1s ease-in-out forwards;
     }
 
+    /* Fullscreen Chef Cat Heist Cutscene Animations */
+    @keyframes chefHeistCatEnter {
+      0% {
+        transform: translate(-50%, 115%) scale(0.92);
+        opacity: 0;
+      }
+      22% {
+        transform: translate(-50%, 0%) scale(1.04);
+        opacity: 1;
+      }
+      30% {
+        transform: translate(-50%, -4%) scale(1.06);
+        opacity: 1;
+      }
+      56% {
+        transform: translate(-50%, 0%) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(160vw, -12%) scale(1.05) rotate(6deg);
+        opacity: 1;
+      }
+    }
+    .chef-heist-cat-anim {
+      animation: chefHeistCatEnter 2.75s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+    }
+
+    @keyframes chefHeistSpeechPop {
+      0%, 16% {
+        transform: translateY(16px) scale(0.7);
+        opacity: 0;
+      }
+      26% {
+        transform: translateY(-4px) scale(1.08);
+        opacity: 1;
+      }
+      34%, 64% {
+        transform: translateY(0px) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(150vw) scale(1);
+        opacity: 0;
+      }
+    }
+    .chef-heist-speech-anim {
+      animation: chefHeistSpeechPop 2.75s ease-out forwards;
+    }
+
+    @keyframes chefHeistPawReach {
+      0% {
+        transform: translateY(80px) scale(0.85);
+      }
+      26% {
+        transform: translateY(-18px) scale(1.08);
+      }
+      38% {
+        transform: translateY(6px) scale(1);
+      }
+      100% {
+        transform: translateY(0px) scale(1);
+      }
+    }
+    .chef-heist-paws-anim {
+      animation: chefHeistPawReach 1.1s ease-out forwards;
+    }
+
+    @keyframes stolenDessertLift {
+      0% {
+        transform: translateY(10px) scale(0.82) rotate(0deg);
+        opacity: 0;
+      }
+      28% {
+        transform: translateY(-22px) scale(1.08) rotate(-4deg);
+        opacity: 1;
+      }
+      45% {
+        transform: translateY(-8px) scale(1.02) rotate(3deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10px) scale(1.04) rotate(5deg);
+        opacity: 1;
+      }
+    }
+    .stolen-dessert-lift-anim {
+      animation: stolenDessertLift 1.35s ease-out forwards;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .animate-pixel-bulbs,
       .pixel-note-sprite,
@@ -426,7 +515,11 @@
       .eye-lid-anim,
       .eye-pupil-twitch,
       .dessert-done-anim,
-      .chef-cat-popup-anim {
+      .chef-cat-popup-anim,
+      .chef-heist-cat-anim,
+      .chef-heist-speech-anim,
+      .chef-heist-paws-anim,
+      .stolen-dessert-lift-anim {
         animation: none !important;
       }
     }
@@ -1542,7 +1635,7 @@
             <span id="bakery-base-label" class="text-velvet-crimson">Tart Shell</span>
           </div>
 
-          <div class="border-4 border-brass-dark bg-[#fff9e8] w-full flex items-center justify-center p-2">
+          <div class="border-4 border-brass-dark bg-[#fff9e8] w-full flex items-center justify-center p-2 relative overflow-hidden">
             <canvas id="bakery-canvas" width="320" height="240" class="w-full max-w-[320px] h-60 block" style="image-rendering: pixelated;"></canvas>
           </div>
 
@@ -1610,6 +1703,144 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       OVERLAY 4: FULLSCREEN PIXEL-ART CHEF CAT HEIST CUTSCENE
+       ===================================================================== -->
+  <div id="chef-cat-heist-overlay" class="fixed inset-0 z-[95] hidden pointer-events-none overflow-hidden bg-black/45 transition-opacity duration-300" aria-hidden="true">
+    <!-- Floating Speech Bubble -->
+    <div id="chef-heist-speech" class="fixed left-1/2 bottom-[310px] sm:bottom-[360px] -translate-x-1/2 z-[98] bg-[#fff9e8] border-4 border-[#190207] shadow-[0_0_0_3px_#d4af37,6px_6px_0_#190207] px-4 py-2.5 text-center whitespace-nowrap">
+      <p class="font-display text-xs sm:text-base text-[#771024] tracking-wider">MEOWW!! ♪</p>
+      <p id="chef-heist-caption" class="font-mono text-[11px] sm:text-xs font-bold text-[#1e1107] mt-0.5">Chef Cat snatches your dessert off the plate!</p>
+    </div>
+
+    <!-- Huge Adorable Pixel Chef Cat + Extended Fluffy Paws Holding Stolen Dessert Snapshot -->
+    <div id="chef-heist-actor" class="fixed left-1/2 bottom-0 -translate-x-1/2 z-[97] flex flex-col items-center">
+      <!-- Live Snapshot of the User's Exact Decorated Dessert Snatched in Paws -->
+      <div id="chef-heist-loot-wrap" class="relative z-20 -mb-8 sm:-mb-10 flex items-center justify-center">
+        <div class="relative bg-[#fff9e8]/95 border-4 border-[#d4af37] shadow-[0_0_0_3px_#190207,0_10px_24px_rgba(0,0,0,0.65)] p-1.5">
+          <img id="chef-heist-dessert-img" src="" alt="Stolen decorated dessert" class="w-36 h-28 sm:w-44 sm:h-32 object-contain block" style="image-rendering: pixelated;" />
+          <span class="absolute -top-3 -right-3 bg-[#771024] border-2 border-[#fff1b8] px-1.5 py-0.5 font-display text-[8px] text-[#fff1b8]">STOLEN!</span>
+        </div>
+      </div>
+
+      <!-- Extended Fluffy Paws Reaching Over & Cradling the Dessert -->
+      <div id="chef-heist-paws" class="relative z-30 flex items-center justify-between w-52 sm:w-64 -mt-3 sm:-mt-4 px-1">
+        <!-- Left Fluffy Paw -->
+        <svg class="w-16 h-14 sm:w-20 sm:h-16 drop-shadow-[0_4px_0_#190207]" viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="3" y="1" width="10" height="2" fill="#190207" />
+          <rect x="2" y="3" width="12" height="8" fill="#190207" />
+          <rect x="3" y="11" width="10" height="2" fill="#190207" />
+          <rect x="4" y="2" width="8" height="2" fill="#fff9e8" />
+          <rect x="3" y="4" width="10" height="6" fill="#fff9e8" />
+          <rect x="4" y="10" width="8" height="2" fill="#f7dc7c" />
+          <!-- Pink Toe Beans -->
+          <rect x="5" y="4" width="2" height="2" fill="#fb7185" />
+          <rect x="8" y="3" width="2" height="2" fill="#fb7185" />
+          <rect x="11" y="5" width="2" height="2" fill="#fb7185" />
+          <rect x="6" y="7" width="4" height="3" fill="#f43f5e" />
+        </svg>
+
+        <!-- Right Fluffy Paw -->
+        <svg class="w-16 h-14 sm:w-20 sm:h-16 drop-shadow-[0_4px_0_#190207]" viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="3" y="1" width="10" height="2" fill="#190207" />
+          <rect x="2" y="3" width="12" height="8" fill="#190207" />
+          <rect x="3" y="11" width="10" height="2" fill="#190207" />
+          <rect x="4" y="2" width="8" height="2" fill="#fff9e8" />
+          <rect x="3" y="4" width="10" height="6" fill="#fff9e8" />
+          <rect x="4" y="10" width="8" height="2" fill="#f7dc7c" />
+          <!-- Pink Toe Beans -->
+          <rect x="3" y="5" width="2" height="2" fill="#fb7185" />
+          <rect x="6" y="3" width="2" height="2" fill="#fb7185" />
+          <rect x="9" y="4" width="2" height="2" fill="#fb7185" />
+          <rect x="6" y="7" width="4" height="3" fill="#f43f5e" />
+        </svg>
+      </div>
+
+      <!-- Huge Detailed Pixel-Art Chef Cat Bust -->
+      <svg class="w-64 h-64 sm:w-80 sm:h-80 -mt-5 drop-shadow-[0_10px_0_#190207]" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+        <!-- Tall Fluffy White Toque Chef Hat Outline -->
+        <rect x="9" y="0" width="14" height="1" fill="#190207" />
+        <rect x="6" y="1" width="20" height="1" fill="#190207" />
+        <rect x="5" y="2" width="22" height="5" fill="#190207" />
+        <rect x="7" y="7" width="18" height="3" fill="#190207" />
+
+        <!-- Fluffy White Toque Puffs -->
+        <rect x="9" y="1" width="14" height="2" fill="#ffffff" />
+        <rect x="7" y="2" width="18" height="4" fill="#ffffff" />
+        <rect x="6" y="3" width="20" height="3" fill="#f8fafc" />
+        <rect x="9" y="2" width="3" height="2" fill="#e2e8f0" />
+        <rect x="15" y="1" width="3" height="2" fill="#e2e8f0" />
+        <rect x="21" y="2" width="3" height="2" fill="#e2e8f0" />
+        <rect x="8" y="6" width="16" height="2" fill="#f1f5f9" />
+
+        <!-- Golden Chef Hat Band -->
+        <rect x="8" y="8" width="16" height="2" fill="#d4af37" />
+        <rect x="9" y="8" width="14" height="1" fill="#fff1b8" />
+        <rect x="15" y="8" width="2" height="2" fill="#771024" />
+
+        <!-- Cat Ears Outline & Fill -->
+        <rect x="5" y="8" width="4" height="4" fill="#190207" />
+        <rect x="23" y="8" width="4" height="4" fill="#190207" />
+        <rect x="6" y="9" width="3" height="3" fill="#f7dc7c" />
+        <rect x="23" y="9" width="3" height="3" fill="#f7dc7c" />
+        <rect x="7" y="10" width="2" height="2" fill="#fb7185" />
+        <rect x="23" y="10" width="2" height="2" fill="#fb7185" />
+
+        <!-- Cat Head Outline & Warm Cream/Gold Fur -->
+        <rect x="5" y="11" width="22" height="12" fill="#190207" />
+        <rect x="4" y="13" width="24" height="9" fill="#190207" />
+        <rect x="6" y="11" width="20" height="11" fill="#f7dc7c" />
+        <rect x="5" y="13" width="22" height="8" fill="#f7dc7c" />
+        <!-- Forehead Cream Patch & Tabby Stripes -->
+        <rect x="11" y="11" width="10" height="3" fill="#fff9e8" />
+        <rect x="14" y="11" width="1" height="2" fill="#d4af37" />
+        <rect x="17" y="11" width="1" height="2" fill="#d4af37" />
+
+        <!-- Big Cute Happy Closed-Arc Eyes (^ ^) with Sparkles -->
+        <rect x="9" y="15" width="2" height="1" fill="#190207" />
+        <rect x="8" y="16" width="1" height="1" fill="#190207" />
+        <rect x="11" y="16" width="1" height="1" fill="#190207" />
+        <rect x="21" y="15" width="2" height="1" fill="#190207" />
+        <rect x="20" y="16" width="1" height="1" fill="#190207" />
+        <rect x="23" y="16" width="1" height="1" fill="#190207" />
+        <!-- Eye Sparkles -->
+        <rect x="7" y="14" width="1" height="1" fill="#ffffff" />
+        <rect x="24" y="14" width="1" height="1" fill="#ffffff" />
+        <rect x="15" y="13" width="2" height="1" fill="#fff1b8" />
+
+        <!-- Rosy Cheeks -->
+        <rect x="7" y="18" width="3" height="2" fill="#fb7185" />
+        <rect x="22" y="18" width="3" height="2" fill="#fb7185" />
+
+        <!-- Cute Pink Nose & Happy :3 Cat Mouth -->
+        <rect x="15" y="17" width="2" height="1" fill="#f43f5e" />
+        <rect x="13" y="19" width="2" height="1" fill="#190207" />
+        <rect x="15" y="18" width="2" height="1" fill="#190207" />
+        <rect x="17" y="19" width="2" height="1" fill="#190207" />
+        <rect x="15" y="19" width="2" height="2" fill="#fb7185" />
+
+        <!-- Crisp Pixel Whiskers -->
+        <rect x="1" y="15" width="4" height="1" fill="#190207" />
+        <rect x="1" y="18" width="4" height="1" fill="#190207" />
+        <rect x="27" y="15" width="4" height="1" fill="#190207" />
+        <rect x="27" y="18" width="4" height="1" fill="#190207" />
+
+        <!-- Chef Jacket Shoulders & Crimson Necktie -->
+        <rect x="6" y="23" width="20" height="9" fill="#190207" />
+        <rect x="7" y="23" width="18" height="9" fill="#ffffff" />
+        <rect x="14" y="23" width="4" height="3" fill="#771024" />
+        <rect x="12" y="24" width="2" height="2" fill="#9d1a33" />
+        <rect x="18" y="24" width="2" height="2" fill="#9d1a33" />
+        <rect x="15" y="24" width="2" height="1" fill="#f7dc7c" />
+        <!-- Double-Breasted Brass Buttons -->
+        <rect x="11" y="27" width="2" height="2" fill="#d4af37" />
+        <rect x="19" y="27" width="2" height="2" fill="#d4af37" />
+        <rect x="11" y="30" width="2" height="2" fill="#d4af37" />
+        <rect x="19" y="30" width="2" height="2" fill="#d4af37" />
+      </svg>
     </div>
   </div>
 
@@ -5663,34 +5894,155 @@
       function playCatMeowSound() {
         const ctx = getCtx();
         if (!ctx) return;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(520, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(790, ctx.currentTime + 0.16);
-        osc.frequency.exponentialRampToValueAtTime(410, ctx.currentTime + 0.45);
-        gain.gain.setValueAtTime(0.11, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.48);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.5);
+        const now = ctx.currentTime;
+
+        // Expressive "MEOWW!!" slide
+        const meowOsc = ctx.createOscillator();
+        const meowGain = ctx.createGain();
+        meowOsc.type = 'triangle';
+        meowOsc.frequency.setValueAtTime(540, now);
+        meowOsc.frequency.exponentialRampToValueAtTime(860, now + 0.16);
+        meowOsc.frequency.exponentialRampToValueAtTime(430, now + 0.48);
+        meowGain.gain.setValueAtTime(0.12, now);
+        meowGain.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
+        meowOsc.connect(meowGain);
+        meowGain.connect(ctx.destination);
+        meowOsc.start(now);
+        meowOsc.stop(now + 0.54);
+
+        // Cute celebratory "♪" two-note chiptune chime right after the meow
+        const jingleNotes = [880, 1174.66];
+        jingleNotes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'square';
+          const start = now + 0.44 + idx * 0.11;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.055, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.18);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.2);
+        });
       }
+
+      // Draw empty plate with sparkling crumbs after Chef Cat snatches the dessert
+      function renderEmptyStolenPlateWithSparkles() {
+        if (!bakeryCanvas || !bakeryCtx) return;
+        const w = bakeryCanvas.width;
+        const h = bakeryCanvas.height;
+        bakeryCtx.imageSmoothingEnabled = false;
+
+        // Parchment backdrop
+        bakeryCtx.fillStyle = '#fff9e8';
+        bakeryCtx.fillRect(0, 0, w, h);
+
+        // Empty Silver Dessert Plate
+        bakeryCtx.fillStyle = '#e2e8f0';
+        bakeryCtx.fillRect(50, 182, 220, 16);
+        bakeryCtx.fillStyle = '#cbd5e1';
+        bakeryCtx.fillRect(70, 198, 180, 8);
+        bakeryCtx.fillStyle = '#f8fafc';
+        bakeryCtx.fillRect(62, 184, 196, 4);
+
+        // Leftover Pastry Crumbs on the Plate
+        const crumbs = [
+          { x: 96, y: 178, w: 5, h: 4, c: '#d97706' },
+          { x: 128, y: 179, w: 4, h: 3, c: '#b45309' },
+          { x: 158, y: 177, w: 6, h: 5, c: '#f59e0b' },
+          { x: 186, y: 179, w: 4, h: 3, c: '#78350f' },
+          { x: 214, y: 178, w: 5, h: 4, c: '#d97706' },
+          { x: 142, y: 175, w: 3, h: 3, c: '#fb7185' }
+        ];
+        crumbs.forEach((cr) => {
+          bakeryCtx.fillStyle = cr.c;
+          bakeryCtx.fillRect(cr.x, cr.y, cr.w, cr.h);
+        });
+
+        // Pixel Crumb Sparkles & Motion Poof Lines Where the Dessert Used to Be
+        const sparkles = [
+          { x: 108, y: 132, c: '#facc15', s: 4 },
+          { x: 160, y: 108, c: '#fff1b8', s: 5 },
+          { x: 212, y: 128, c: '#f472b6', s: 4 },
+          { x: 134, y: 152, c: '#38bdf8', s: 3 },
+          { x: 188, y: 148, c: '#facc15', s: 3 }
+        ];
+        sparkles.forEach((sp) => {
+          bakeryCtx.fillStyle = sp.c;
+          bakeryCtx.fillRect(sp.x - sp.s, sp.y - 1, sp.s * 2 + 2, 2);
+          bakeryCtx.fillRect(sp.x - 1, sp.y - sp.s, 2, sp.s * 2 + 2);
+          bakeryCtx.fillStyle = '#ffffff';
+          bakeryCtx.fillRect(sp.x - 1, sp.y - 1, 2, 2);
+        });
+      }
+
+      const chefCatHeistOverlay = document.getElementById('chef-cat-heist-overlay');
+      const chefHeistActor = document.getElementById('chef-heist-actor');
+      const chefHeistSpeech = document.getElementById('chef-heist-speech');
+      const chefHeistPaws = document.getElementById('chef-heist-paws');
+      const chefHeistLootWrap = document.getElementById('chef-heist-loot-wrap');
+      const chefHeistDessertImg = document.getElementById('chef-heist-dessert-img');
+      const chefHeistCaption = document.getElementById('chef-heist-caption');
+      let chefHeistInProgress = false;
 
       if (btnCloseBakery && bakeryOverlay) {
         btnCloseBakery.addEventListener('click', () => {
-          playCatMeowSound();
-          if (chefCatThief) {
-            chefCatThief.classList.remove('hidden');
-            chefCatThief.classList.remove('chef-cat-popup-anim');
-            void chefCatThief.offsetWidth;
-            chefCatThief.classList.add('chef-cat-popup-anim');
+          if (chefHeistInProgress) return;
+          chefHeistInProgress = true;
+          btnCloseBakery.disabled = true;
+
+          // Capture live pixel snapshot of the user's decorated dessert before clearing plate
+          const dessertSnapshotUrl = bakeryCanvas ? bakeryCanvas.toDataURL('image/png') : '';
+          if (chefHeistDessertImg && dessertSnapshotUrl) {
+            chefHeistDessertImg.src = dessertSnapshotUrl;
           }
+          if (chefHeistCaption) {
+            chefHeistCaption.textContent = `Chef Cat snatches your ${selectedFlavor} ${selectedDessertBase}!`;
+          }
+
+          playCatMeowSound();
+
+          // Show fullscreen Chef Cat heist cutscene
+          if (chefCatHeistOverlay) {
+            chefCatHeistOverlay.classList.remove('hidden');
+            chefCatHeistOverlay.style.opacity = '1';
+          }
+
+          // Restart keyframe animations cleanly
+          [
+            { el: chefHeistActor, cls: 'chef-heist-cat-anim' },
+            { el: chefHeistSpeech, cls: 'chef-heist-speech-anim' },
+            { el: chefHeistPaws, cls: 'chef-heist-paws-anim' },
+            { el: chefHeistLootWrap, cls: 'stolen-dessert-lift-anim' }
+          ].forEach(({ el, cls }) => {
+            if (!el) return;
+            el.classList.remove(cls);
+            void el.offsetWidth;
+            el.classList.add(cls);
+          });
+
+          // At the snatch apex (~520ms), lift the dessert off the plate leaving crumb sparkles
           setTimeout(() => {
-            if (chefCatThief) chefCatThief.classList.add('hidden');
+            renderEmptyStolenPlateWithSparkles();
+            if (bakeryStatus) {
+              bakeryStatus.textContent = `MEOWW!! Chef Cat swiped your ${selectedFlavor} ${selectedDessertBase} right off the plate!`;
+            }
+          }, 520);
+
+          // Automatically close the bakery overlay at the end of the sequence
+          setTimeout(() => {
+            if (chefCatHeistOverlay) {
+              chefCatHeistOverlay.classList.add('hidden');
+            }
+            if (chefCatThief) {
+              chefCatThief.classList.add('hidden');
+            }
             bakeryOverlay.classList.add('hidden');
             bakeryOverlay.classList.remove('flex');
-          }, 1900);
+            btnCloseBakery.disabled = false;
+            chefHeistInProgress = false;
+          }, 2750);
         });
       }
 
