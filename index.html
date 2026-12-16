@@ -572,6 +572,37 @@
       transform-origin: top center;
       animation: ovationSpotRight 2.4s ease-in-out infinite;
     }
+
+    /* Grand Cadenza Stage Cat Dance Moves */
+    @keyframes cadenzaGrooveA {
+      0%, 100% { transform: translateX(-28px) translateY(0px) rotate(-8deg) scale(1); }
+      25% { transform: translateX(0px) translateY(-18px) rotate(6deg) scale(1.08); }
+      50% { transform: translateX(28px) translateY(0px) rotate(9deg) scale(1); }
+      75% { transform: translateX(0px) translateY(-14px) rotate(-6deg) scale(1.06); }
+    }
+    @keyframes cadenzaMoonSpin {
+      0% { transform: translateX(-45px) translateY(0px) rotate(-12deg) scaleX(1); }
+      25% { transform: translateX(-15px) translateY(-22px) rotate(0deg) scaleX(1.06); }
+      50% { transform: translateX(45px) translateY(0px) rotate(12deg) scaleX(1); }
+      75% { transform: translateX(15px) translateY(-20px) rotate(0deg) scaleX(-1.06); }
+      100% { transform: translateX(-45px) translateY(0px) rotate(-12deg) scaleX(-1); }
+    }
+    @keyframes cadenzaFinaleBoogie {
+      0%, 100% { transform: translateY(0px) scale(1, 1) rotate(0deg); }
+      20% { transform: translateY(-24px) scale(1.12, 0.94) rotate(-10deg); }
+      40% { transform: translateY(0px) scale(0.94, 1.12) rotate(10deg); }
+      60% { transform: translateY(-28px) scale(1.15, 0.92) rotate(12deg); }
+      80% { transform: translateY(0px) scale(0.95, 1.1) rotate(-12deg); }
+    }
+    .cadenza-move-groove {
+      animation: cadenzaGrooveA 0.72s steps(4) infinite;
+    }
+    .cadenza-move-spin {
+      animation: cadenzaMoonSpin 1.1s ease-in-out infinite;
+    }
+    .cadenza-move-boogie {
+      animation: cadenzaFinaleBoogie 0.56s steps(4) infinite;
+    }
   </style>
 </head>
 <body class="selection:bg-brass-light selection:text-velvet-dark">
@@ -583,7 +614,7 @@
   <div class="side-ornament-rail left-3 hidden xl:block" aria-hidden="true"></div>
   <div class="side-ornament-rail right-3 hidden xl:block" aria-hidden="true"></div>
 
-  <!-- Top Sticky Marquee & Audio Control Bar (Clean Non-Overlapping Flex Layout) -->
+  <!-- Top Sticky Marquee & Audio Control Bar -->
   <header class="sticky top-0 left-0 right-0 z-40 border-b-4 border-brass-base bg-velvet-dark/95 shadow-lg">
     <div class="pixel-marquee-bulbs w-full animate-pixel-bulbs" aria-hidden="true"></div>
     <div class="mx-auto max-w-7xl px-3 py-2 sm:px-6 lg:px-8">
@@ -610,7 +641,7 @@
           </nav>
         </div>
 
-        <!-- Mobile Menu Toggle Button (collapsed by default on mobile) -->
+        <!-- Mobile Menu Toggle Button -->
         <button id="btn-mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-header-drawer" class="md:hidden pixel-btn bg-brass-base px-2.5 py-1 font-serifHeading text-[11px] font-bold text-velvet-dark cursor-pointer flex items-center gap-1.5 shrink-0">
           <span>☰</span>
           <span id="mobile-menu-label">Menu ▾</span>
@@ -645,7 +676,7 @@
         </div>
       </div>
 
-      <!-- Mobile Dropdown Drawer (hidden by default until tapped) -->
+      <!-- Mobile Dropdown Drawer -->
       <div id="mobile-header-drawer" class="hidden md:hidden mt-2.5 pt-2.5 border-t-2 border-brass-dark space-y-3">
         <nav aria-label="Mobile Playbill Sections" class="flex flex-wrap gap-2 font-serifHeading text-xs text-parchment-light">
           <a href="#standings-stage" class="mobile-nav-link bg-velvet-base border border-brass-dark px-2 py-1 hover:text-brass-light">Standings</a>
@@ -1005,7 +1036,7 @@
               <p class="font-mono text-xs text-velvet-crimson font-bold mt-0.5">AKA n@ught</p>
               <p class="font-mono text-[10px] text-parchment-muted mt-1">Click portrait for Mozart K. 545 ♪</p>
             </div>
-            <button id="btn-fyrlorn-sprite" type="button" title="Click for Mozart Sonata K. 545 intro!" class="relative w-20 h-20 shrink-0 bg-[#26030b] border-4 border-[#7d5b10] shadow-[inset_0_0_0_2px_#d4af37,4px_4px_0_#190207] flex items-center justify-center cursor-pointer hover:border-[#fff1b8] focus:outline-none">
+            <button id="btn-fyrlorn-sprite" type="button" title="Click for Mozart Sonata No. 16 in C Major, K. 545!" class="relative w-20 h-20 shrink-0 bg-[#26030b] border-4 border-[#7d5b10] shadow-[inset_0_0_0_2px_#d4af37,4px_4px_0_#190207] flex items-center justify-center cursor-pointer hover:border-[#fff1b8] focus:outline-none">
               <span id="fyrlorn-emote-badge" class="hidden absolute -top-3 -right-3 bg-[#fff9e8] border-2 border-[#d4af37] shadow-[2px_2px_0_#190207] px-1.5 py-0.5 font-mono text-xs font-bold text-[#190207] z-20">♪</span>
               <svg class="w-16 h-16" viewBox="0 0 16 16" shape-rendering="crispEdges">
                 <rect x="2" y="2" width="12" height="12" fill="#1d4ed8" />
@@ -1032,9 +1063,9 @@
               </span>
               <h3 class="mt-2 font-serifHeading text-xl font-bold text-parchment-ink">Jewell</h3>
               <p class="font-mono text-xs text-velvet-crimson font-bold mt-0.5">AKA Ludwig, the Greatest Larper</p>
-              <p class="font-mono text-[10px] text-parchment-muted mt-1">Click: Bohemian Riff • Double-click: ⚡</p>
+              <p class="font-mono text-[10px] text-parchment-muted mt-1">Click: Fandango • Double-click: ⚡</p>
             </div>
-            <button id="btn-jewell-sprite" type="button" title="Click for Bohemian Rhapsody riff • Double-click for Lightning Strike!" class="relative w-20 h-20 shrink-0 bg-[#26030b] border-4 border-[#7d5b10] shadow-[inset_0_0_0_2px_#d4af37,4px_4px_0_#190207] flex items-center justify-center cursor-pointer hover:border-[#fff1b8] focus:outline-none overflow-visible">
+            <button id="btn-jewell-sprite" type="button" title="Click for Fandango melody • Double-click for Lightning Strike!" class="relative w-20 h-20 shrink-0 bg-[#26030b] border-4 border-[#7d5b10] shadow-[inset_0_0_0_2px_#d4af37,4px_4px_0_#190207] flex items-center justify-center cursor-pointer hover:border-[#fff1b8] focus:outline-none overflow-visible">
               <span id="jewell-emote-badge" class="hidden absolute -top-3 -right-3 bg-[#fff9e8] border-2 border-[#d4af37] shadow-[2px_2px_0_#190207] px-1.5 py-0.5 font-mono text-xs font-bold text-[#190207] z-20">🍌</span>
 
               <!-- Jagged Pixel Lightning Bolt Overlay -->
@@ -1070,18 +1101,14 @@
 
               <!-- Charred Pile of Ashes Sprite (Shown After Lightning Strike) -->
               <svg id="jewell-minion-ashes" class="hidden w-16 h-16" viewBox="0 0 16 16" shape-rendering="crispEdges">
-                <!-- Rising Smoke Wisps -->
                 <rect class="ash-smoke-wisp" x="6" y="2" width="2" height="2" fill="#94a3b8" />
                 <rect class="ash-smoke-wisp" x="9" y="4" width="2" height="2" fill="#cbd5e1" />
-                <!-- Charcoal & Grey Ash Mound -->
                 <rect x="6" y="8" width="4" height="2" fill="#64748b" />
                 <rect x="4" y="10" width="8" height="2" fill="#475569" />
                 <rect x="2" y="12" width="12" height="2" fill="#334155" />
                 <rect x="1" y="14" width="14" height="1" fill="#1e293b" />
-                <!-- Ash Highlights -->
                 <rect x="5" y="10" width="2" height="1" fill="#94a3b8" />
                 <rect x="9" y="12" width="3" height="1" fill="#64748b" />
-                <!-- Two Blinking Little White Eyes -->
                 <rect x="5" y="11" width="2" height="2" fill="#ffffff" />
                 <rect x="9" y="11" width="2" height="2" fill="#ffffff" />
                 <rect x="6" y="12" width="1" height="1" fill="#190207" />
@@ -1533,7 +1560,6 @@
   <div id="creepy-eye-overlay" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black transition-opacity duration-700 opacity-0" aria-hidden="true">
     <div id="creepy-eye-stage" class="flex flex-col items-center justify-center p-6 text-center max-w-2xl w-full">
       <svg class="w-72 h-48 sm:w-96 sm:h-64 eye-lid-anim drop-shadow-[0_0_24px_rgba(225,29,72,0.55)]" viewBox="0 0 48 30" shape-rendering="crispEdges">
-        <!-- Upper & Lower Eyelashes -->
         <rect x="10" y="2" width="2" height="3" fill="#f4e5c0" />
         <rect x="17" y="1" width="2" height="3" fill="#fff9e8" />
         <rect x="24" y="1" width="2" height="4" fill="#fff9e8" />
@@ -1543,14 +1569,12 @@
         <rect x="23" y="26" width="2" height="3" fill="#d5bd8b" />
         <rect x="34" y="25" width="2" height="3" fill="#d5bd8b" />
 
-        <!-- Outer Sclera -->
         <rect x="8" y="5" width="32" height="3" fill="#f4e5c0" />
         <rect x="4" y="8" width="40" height="4" fill="#fff9e8" />
         <rect x="2" y="12" width="44" height="6" fill="#fff9e8" />
         <rect x="4" y="18" width="40" height="4" fill="#f4e5c0" />
         <rect x="8" y="22" width="32" height="3" fill="#ead5a6" />
 
-        <!-- Bloodshot Veins -->
         <rect x="5" y="10" width="6" height="1" fill="#e11d48" />
         <rect x="7" y="11" width="4" height="1" fill="#be123c" />
         <rect x="4" y="16" width="7" height="1" fill="#e11d48" />
@@ -1558,18 +1582,14 @@
         <rect x="37" y="11" width="4" height="1" fill="#be123c" />
         <rect x="36" y="16" width="8" height="1" fill="#e11d48" />
 
-        <!-- Twitching Iris & Pupil Group -->
         <g class="eye-pupil-twitch">
           <rect x="16" y="6" width="16" height="18" fill="#580a1b" />
           <rect x="14" y="8" width="20" height="14" fill="#771024" />
           <rect x="15" y="9" width="18" height="12" fill="#9d1a33" />
           <rect x="18" y="8" width="12" height="14" fill="#be123c" />
-          <!-- Inner Iris Ring -->
           <rect x="19" y="10" width="10" height="10" fill="#f7dc7c" />
-          <!-- Dilated Pupil -->
           <rect x="21" y="11" width="6" height="8" fill="#120105" />
           <rect x="22" y="10" width="4" height="10" fill="#120105" />
-          <!-- Specular Highlights -->
           <rect x="19" y="9" width="4" height="3" fill="#ffffff" />
           <rect x="27" y="17" width="2" height="2" fill="#fff1b8" />
         </g>
@@ -1764,18 +1784,15 @@
         </div>
       </div>
 
-      <!-- Chef Cat Thief Pop-Up Animation on Close (Chef Hat + Closed Eyes + Meoww) -->
+      <!-- Chef Cat Thief Pop-Up Animation on Close -->
       <div id="chef-cat-thief" class="hidden pointer-events-none absolute inset-x-0 bottom-0 flex justify-center items-end z-20">
         <div class="bg-velvet-dark border-4 border-brass-light px-5 py-3 flex items-center gap-3 shadow-2xl">
           <svg class="w-16 h-16" viewBox="0 0 16 16" shape-rendering="crispEdges">
-            <!-- Tall White Chef Hat -->
             <rect x="4" y="0" width="8" height="2" fill="#ffffff" />
             <rect x="3" y="2" width="10" height="2" fill="#f8fafc" />
             <rect x="5" y="4" width="6" height="1" fill="#d4af37" />
-            <!-- Cat Ears -->
             <rect x="3" y="5" width="2" height="2" fill="#f7dc7c" />
             <rect x="11" y="5" width="2" height="2" fill="#f7dc7c" />
-            <!-- Cat Head with Closed Eyes (- -) -->
             <rect x="3" y="7" width="10" height="7" fill="#f7dc7c" />
             <rect x="5" y="9" width="2" height="1" fill="#190207" />
             <rect x="9" y="9" width="2" height="1" fill="#190207" />
@@ -1795,15 +1812,12 @@
        OVERLAY 4: FULLSCREEN PIXEL-ART CHEF CAT HEIST CUTSCENE
        ===================================================================== -->
   <div id="chef-cat-heist-overlay" class="fixed inset-0 z-[95] hidden pointer-events-none overflow-hidden bg-black/45 transition-opacity duration-300" aria-hidden="true">
-    <!-- Floating Speech Bubble -->
     <div id="chef-heist-speech" class="fixed left-1/2 bottom-[310px] sm:bottom-[360px] -translate-x-1/2 z-[98] bg-[#fff9e8] border-4 border-[#190207] shadow-[0_0_0_3px_#d4af37,6px_6px_0_#190207] px-4 py-2.5 text-center whitespace-nowrap">
       <p class="font-display text-xs sm:text-base text-[#771024] tracking-wider">MEOWW!! ♪</p>
       <p id="chef-heist-caption" class="font-mono text-[11px] sm:text-xs font-bold text-[#1e1107] mt-0.5">Chef Cat snatches your dessert off the plate!</p>
     </div>
 
-    <!-- Huge Adorable Pixel Chef Cat + Extended Fluffy Paws Holding Stolen Dessert Snapshot -->
     <div id="chef-heist-actor" class="fixed left-1/2 bottom-0 -translate-x-1/2 z-[97] flex flex-col items-center">
-      <!-- Live Snapshot of the User's Exact Decorated Dessert Snatched in Paws -->
       <div id="chef-heist-loot-wrap" class="relative z-20 -mb-8 sm:-mb-10 flex items-center justify-center">
         <div class="relative bg-[#fff9e8]/95 border-4 border-[#d4af37] shadow-[0_0_0_3px_#190207,0_10px_24px_rgba(0,0,0,0.65)] p-1.5">
           <img id="chef-heist-dessert-img" src="" alt="Stolen decorated dessert" class="w-36 h-28 sm:w-44 sm:h-32 object-contain block" style="image-rendering: pixelated;" />
@@ -1811,9 +1825,7 @@
         </div>
       </div>
 
-      <!-- Extended Fluffy Paws Reaching Over & Cradling the Dessert -->
       <div id="chef-heist-paws" class="relative z-30 flex items-center justify-between w-52 sm:w-64 -mt-3 sm:-mt-4 px-1">
-        <!-- Left Fluffy Paw -->
         <svg class="w-16 h-14 sm:w-20 sm:h-16 drop-shadow-[0_4px_0_#190207]" viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true">
           <rect x="3" y="1" width="10" height="2" fill="#190207" />
           <rect x="2" y="3" width="12" height="8" fill="#190207" />
@@ -1821,14 +1833,12 @@
           <rect x="4" y="2" width="8" height="2" fill="#fff9e8" />
           <rect x="3" y="4" width="10" height="6" fill="#fff9e8" />
           <rect x="4" y="10" width="8" height="2" fill="#f7dc7c" />
-          <!-- Pink Toe Beans -->
           <rect x="5" y="4" width="2" height="2" fill="#fb7185" />
           <rect x="8" y="3" width="2" height="2" fill="#fb7185" />
           <rect x="11" y="5" width="2" height="2" fill="#fb7185" />
           <rect x="6" y="7" width="4" height="3" fill="#f43f5e" />
         </svg>
 
-        <!-- Right Fluffy Paw -->
         <svg class="w-16 h-14 sm:w-20 sm:h-16 drop-shadow-[0_4px_0_#190207]" viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true">
           <rect x="3" y="1" width="10" height="2" fill="#190207" />
           <rect x="2" y="3" width="12" height="8" fill="#190207" />
@@ -1836,7 +1846,6 @@
           <rect x="4" y="2" width="8" height="2" fill="#fff9e8" />
           <rect x="3" y="4" width="10" height="6" fill="#fff9e8" />
           <rect x="4" y="10" width="8" height="2" fill="#f7dc7c" />
-          <!-- Pink Toe Beans -->
           <rect x="3" y="5" width="2" height="2" fill="#fb7185" />
           <rect x="6" y="3" width="2" height="2" fill="#fb7185" />
           <rect x="9" y="4" width="2" height="2" fill="#fb7185" />
@@ -1844,15 +1853,12 @@
         </svg>
       </div>
 
-      <!-- Huge Detailed Pixel-Art Chef Cat Bust -->
       <svg class="w-64 h-64 sm:w-80 sm:h-80 -mt-5 drop-shadow-[0_10px_0_#190207]" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
-        <!-- Tall Fluffy White Toque Chef Hat Outline -->
         <rect x="9" y="0" width="14" height="1" fill="#190207" />
         <rect x="6" y="1" width="20" height="1" fill="#190207" />
         <rect x="5" y="2" width="22" height="5" fill="#190207" />
         <rect x="7" y="7" width="18" height="3" fill="#190207" />
 
-        <!-- Fluffy White Toque Puffs -->
         <rect x="9" y="1" width="14" height="2" fill="#ffffff" />
         <rect x="7" y="2" width="18" height="4" fill="#ffffff" />
         <rect x="6" y="3" width="20" height="3" fill="#f8fafc" />
@@ -1861,12 +1867,10 @@
         <rect x="21" y="2" width="3" height="2" fill="#e2e8f0" />
         <rect x="8" y="6" width="16" height="2" fill="#f1f5f9" />
 
-        <!-- Golden Chef Hat Band -->
         <rect x="8" y="8" width="16" height="2" fill="#d4af37" />
         <rect x="9" y="8" width="14" height="1" fill="#fff1b8" />
         <rect x="15" y="8" width="2" height="2" fill="#771024" />
 
-        <!-- Cat Ears Outline & Fill -->
         <rect x="5" y="8" width="4" height="4" fill="#190207" />
         <rect x="23" y="8" width="4" height="4" fill="#190207" />
         <rect x="6" y="9" width="3" height="3" fill="#f7dc7c" />
@@ -1874,53 +1878,44 @@
         <rect x="7" y="10" width="2" height="2" fill="#fb7185" />
         <rect x="23" y="10" width="2" height="2" fill="#fb7185" />
 
-        <!-- Cat Head Outline & Warm Cream/Gold Fur -->
         <rect x="5" y="11" width="22" height="12" fill="#190207" />
         <rect x="4" y="13" width="24" height="9" fill="#190207" />
         <rect x="6" y="11" width="20" height="11" fill="#f7dc7c" />
         <rect x="5" y="13" width="22" height="8" fill="#f7dc7c" />
-        <!-- Forehead Cream Patch & Tabby Stripes -->
         <rect x="11" y="11" width="10" height="3" fill="#fff9e8" />
         <rect x="14" y="11" width="1" height="2" fill="#d4af37" />
         <rect x="17" y="11" width="1" height="2" fill="#d4af37" />
 
-        <!-- Big Cute Happy Closed-Arc Eyes (^ ^) with Sparkles -->
         <rect x="9" y="15" width="2" height="1" fill="#190207" />
         <rect x="8" y="16" width="1" height="1" fill="#190207" />
         <rect x="11" y="16" width="1" height="1" fill="#190207" />
         <rect x="21" y="15" width="2" height="1" fill="#190207" />
         <rect x="20" y="16" width="1" height="1" fill="#190207" />
         <rect x="23" y="16" width="1" height="1" fill="#190207" />
-        <!-- Eye Sparkles -->
         <rect x="7" y="14" width="1" height="1" fill="#ffffff" />
         <rect x="24" y="14" width="1" height="1" fill="#ffffff" />
         <rect x="15" y="13" width="2" height="1" fill="#fff1b8" />
 
-        <!-- Rosy Cheeks -->
         <rect x="7" y="18" width="3" height="2" fill="#fb7185" />
         <rect x="22" y="18" width="3" height="2" fill="#fb7185" />
 
-        <!-- Cute Pink Nose & Happy :3 Cat Mouth -->
         <rect x="15" y="17" width="2" height="1" fill="#f43f5e" />
         <rect x="13" y="19" width="2" height="1" fill="#190207" />
         <rect x="15" y="18" width="2" height="1" fill="#190207" />
         <rect x="17" y="19" width="2" height="1" fill="#190207" />
         <rect x="15" y="19" width="2" height="2" fill="#fb7185" />
 
-        <!-- Crisp Pixel Whiskers -->
         <rect x="1" y="15" width="4" height="1" fill="#190207" />
         <rect x="1" y="18" width="4" height="1" fill="#190207" />
         <rect x="27" y="15" width="4" height="1" fill="#190207" />
         <rect x="27" y="18" width="4" height="1" fill="#190207" />
 
-        <!-- Chef Jacket Shoulders & Crimson Necktie -->
         <rect x="6" y="23" width="20" height="9" fill="#190207" />
         <rect x="7" y="23" width="18" height="9" fill="#ffffff" />
         <rect x="14" y="23" width="4" height="3" fill="#771024" />
         <rect x="12" y="24" width="2" height="2" fill="#9d1a33" />
         <rect x="18" y="24" width="2" height="2" fill="#9d1a33" />
         <rect x="15" y="24" width="2" height="1" fill="#f7dc7c" />
-        <!-- Double-Breasted Brass Buttons -->
         <rect x="11" y="27" width="2" height="2" fill="#d4af37" />
         <rect x="19" y="27" width="2" height="2" fill="#d4af37" />
         <rect x="11" y="30" width="2" height="2" fill="#d4af37" />
@@ -1933,16 +1928,13 @@
        OVERLAY 5: FULLSCREEN KONAMI CODE "GRAND STANDING OVATION" CUTSCENE
        ===================================================================== -->
   <div id="konami-ovation-overlay" role="dialog" aria-modal="true" aria-labelledby="konami-ovation-title" class="fixed inset-0 z-[95] hidden items-center justify-center bg-[#120105]/92 p-4 overflow-hidden">
-    <!-- Sweeping Stage Spotlight Beams -->
     <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
       <div class="ovation-beam-left absolute -top-12 left-[18%] w-48 h-[130vh] bg-gradient-to-b from-[#fff1b8]/30 via-[#d4af37]/10 to-transparent"></div>
       <div class="ovation-beam-right absolute -top-12 right-[18%] w-48 h-[130vh] bg-gradient-to-b from-[#fff1b8]/30 via-[#d4af37]/10 to-transparent"></div>
     </div>
 
-    <!-- Pixel Confetti Canvas -->
     <canvas id="konami-confetti-canvas" class="pointer-events-none fixed inset-0 w-full h-full z-[96]" style="image-rendering: pixelated;"></canvas>
 
-    <!-- Center Royal Playbill Plaque -->
     <div class="relative z-[97] pixel-box-brass pixel-corners max-w-xl w-full p-6 sm:p-8 text-center space-y-5">
       <div class="flex items-center justify-center gap-4">
         <svg class="w-10 h-10 pixel-note-sprite" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
@@ -1991,25 +1983,34 @@
   </div>
 
   <!-- =====================================================================
-       OVERLAY 6: RARE SECRET CUTSCENE "MIDNIGHT SYMPHONY OF STARS"
+       OVERLAY 6: DISTINCT STYLED RARE SECRET CUTSCENES (NOCTURNE / STARLIGHT / CRESCENDO / OVERTURE / SYMPHONY)
        ===================================================================== -->
   <div id="rare-symphony-overlay" role="dialog" aria-modal="true" aria-labelledby="rare-symphony-title" class="fixed inset-0 z-[96] hidden items-center justify-center bg-[#060212]/95 p-4 overflow-hidden">
     <canvas id="rare-symphony-canvas" class="pointer-events-none fixed inset-0 w-full h-full z-[96]" style="image-rendering: pixelated;"></canvas>
 
-    <div class="relative z-[98] pixel-box-brass pixel-corners max-w-xl w-full p-6 sm:p-8 text-center space-y-5 bg-[#120624]/95">
-      <span class="inline-block border-2 border-[#fff1b8] bg-[#31105c] px-3 py-1 font-mono text-xs font-bold text-[#fff1b8]">
-        ✦ RARE SECRET UNLOCKED • <span id="rare-code-badge">SYMPHONY</span> ✦
-      </span>
+    <!-- Dynamic Spotlight Beam Pair for Rare Cutscenes -->
+    <div id="rare-spot-beams" class="pointer-events-none absolute inset-0 overflow-hidden z-[96]" aria-hidden="true">
+      <div id="rare-beam-left" class="ovation-beam-left absolute -top-12 left-[18%] w-48 h-[130vh] bg-gradient-to-b from-[#fff1b8]/25 via-[#d4af37]/10 to-transparent"></div>
+      <div id="rare-beam-right" class="ovation-beam-right absolute -top-12 right-[18%] w-48 h-[130vh] bg-gradient-to-b from-[#fff1b8]/25 via-[#d4af37]/10 to-transparent"></div>
+    </div>
+
+    <div id="rare-symphony-card" class="relative z-[98] pixel-box-brass pixel-corners max-w-xl w-full p-6 sm:p-8 text-center space-y-5 bg-[#120624]/95">
+      <div class="flex items-center justify-center gap-3">
+        <div id="rare-motif-icon" class="w-10 h-10 flex items-center justify-center border-2 border-brass-light bg-velvet-dark"></div>
+        <span id="rare-code-badge" class="inline-block border-2 border-[#fff1b8] bg-[#31105c] px-3 py-1 font-mono text-xs font-bold text-[#fff1b8]">
+          ✦ RARE SECRET • SYMPHONY ✦
+        </span>
+      </div>
 
       <h2 id="rare-symphony-title" class="font-display text-base sm:text-2xl text-[#fff1b8] leading-relaxed">
         MIDNIGHT SYMPHONY OF STARS
       </h2>
 
       <div class="pixel-parchment p-4 space-y-2.5">
-        <p class="font-serifHeading text-sm sm:text-base font-bold text-velvet-crimson">
+        <p id="rare-symphony-subtitle" class="font-serifHeading text-sm sm:text-base font-bold text-velvet-crimson">
           Beneath the Celestial Concert Dome
         </p>
-        <p class="font-mono text-xs text-parchment-ink leading-relaxed">
+        <p id="rare-symphony-quote" class="font-mono text-xs text-parchment-ink leading-relaxed">
           "Every melody composed in earnest echoes long after the velvet curtains close—illuminating the hall like constellations in midnight velvet."
         </p>
         <p class="font-mono text-xs font-bold text-emerald-800">
@@ -2019,6 +2020,102 @@
 
       <button id="btn-close-rare-symphony" type="button" class="pixel-btn bg-brass-base px-5 py-2 font-serifHeading text-xs font-bold text-velvet-dark cursor-pointer">
         Return to Playbill
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       OVERLAY 7: OBSCURE MULTI-ACT "GRANDCADENZA" STAGE CAT DANCE CUTSCENE
+       ===================================================================== -->
+  <div id="grand-cadenza-overlay" role="dialog" aria-modal="true" aria-labelledby="cadenza-title" class="fixed inset-0 z-[97] hidden items-center justify-center bg-[#14020a]/95 p-4 overflow-hidden">
+    <canvas id="cadenza-stage-canvas" class="pointer-events-none fixed inset-0 w-full h-full z-[97]" style="image-rendering: pixelated;"></canvas>
+
+    <!-- Dual Sweeping Stage Show Spotlights -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden z-[97]" aria-hidden="true">
+      <div class="ovation-beam-left absolute -top-12 left-[14%] w-56 h-[130vh] bg-gradient-to-b from-[#fff1b8]/35 via-[#f472b6]/10 to-transparent"></div>
+      <div class="ovation-beam-right absolute -top-12 right-[14%] w-56 h-[130vh] bg-gradient-to-b from-[#38bdf8]/30 via-[#d4af37]/10 to-transparent"></div>
+    </div>
+
+    <div class="relative z-[99] pixel-box-brass pixel-corners max-w-2xl w-full p-5 sm:p-7 text-center space-y-4 bg-[#240410]/95">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-brass-dark pb-2">
+        <span class="font-mono text-xs font-bold text-brass-pale">★ OBSCURE ENCORE • GRANDCADENZA ★</span>
+        <span id="cadenza-act-badge" class="font-mono text-xs font-bold bg-velvet-crimson text-brass-pale px-2.5 py-0.5 border border-brass-light">
+          ACT I: VELVET TWO-STEP
+        </span>
+      </div>
+
+      <h2 id="cadenza-title" class="font-display text-sm sm:text-xl text-brass-pale leading-relaxed">
+        STAGE CAT'S GRAND CADENZA SHOWCASE
+      </h2>
+
+      <!-- Multi-Act Stage Floor with Backup Eighth Notes & Dancing Top-Hat Stage Cat -->
+      <div class="relative h-48 sm:h-56 border-4 border-brass-light bg-gradient-to-b from-[#380612] via-[#190207] to-[#4a0d1d] flex flex-col items-center justify-end pb-4 overflow-hidden">
+        <!-- Backup Dancing Eighth Notes -->
+        <div class="flex items-end justify-center gap-8 sm:gap-14 mb-1">
+          <svg class="w-10 h-10 pixel-note-sprite" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="6" y="0" width="4" height="3" fill="#190207" />
+            <rect x="5" y="2" width="6" height="1" fill="#d4af37" />
+            <rect x="8" y="3" width="2" height="7" fill="#38bdf8" />
+            <rect x="10" y="3" width="3" height="2" fill="#38bdf8" />
+            <rect x="3" y="8" width="7" height="6" fill="#38bdf8" />
+            <rect x="4" y="10" width="1" height="2" fill="#190207" />
+            <rect x="7" y="10" width="1" height="2" fill="#190207" />
+          </svg>
+
+          <!-- Lead Dancing Stage Cat -->
+          <div id="cadenza-cat-dancer" class="cadenza-move-groove flex flex-col items-center">
+            <span id="cadenza-move-callout" class="mb-1 bg-[#fff9e8] border-2 border-[#190207] px-2 py-0.5 font-mono text-[10px] font-bold text-[#771024]">
+              ♪ TWO-STEP ♪
+            </span>
+            <svg class="w-24 h-24 sm:w-28 sm:h-28 drop-shadow-[0_6px_0_#190207]" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-label="Dancing pixel stage cat in a top hat">
+              <!-- Top Hat -->
+              <rect x="8" y="1" width="8" height="5" fill="#190207" />
+              <rect x="8" y="5" width="8" height="1" fill="#d4af37" />
+              <rect x="6" y="6" width="12" height="2" fill="#190207" />
+              <!-- Cat Ears -->
+              <rect x="6" y="8" width="3" height="3" fill="#f7dc7c" />
+              <rect x="15" y="8" width="3" height="3" fill="#f7dc7c" />
+              <!-- Cat Head -->
+              <rect x="6" y="10" width="12" height="7" fill="#f7dc7c" />
+              <rect x="8" y="12" width="2" height="2" fill="#190207" />
+              <rect x="14" y="12" width="2" height="2" fill="#190207" />
+              <rect x="11" y="14" width="2" height="1" fill="#fb7185" />
+              <rect x="10" y="15" width="4" height="1" fill="#190207" />
+              <!-- Velvet Cape & Dancing Paws -->
+              <rect x="5" y="17" width="14" height="4" fill="#771024" />
+              <rect x="3" y="17" width="2" height="3" fill="#f7dc7c" />
+              <rect x="19" y="16" width="2" height="3" fill="#f7dc7c" />
+              <rect x="7" y="21" width="3" height="2" fill="#d4af37" />
+              <rect x="14" y="21" width="3" height="2" fill="#d4af37" />
+            </svg>
+          </div>
+
+          <svg class="w-10 h-10 pixel-note-sprite" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="6" y="0" width="4" height="3" fill="#190207" />
+            <rect x="5" y="2" width="6" height="1" fill="#d4af37" />
+            <rect x="8" y="3" width="2" height="7" fill="#f472b6" />
+            <rect x="10" y="3" width="3" height="2" fill="#f472b6" />
+            <rect x="3" y="8" width="7" height="6" fill="#f472b6" />
+            <rect x="4" y="10" width="1" height="2" fill="#190207" />
+            <rect x="7" y="10" width="1" height="2" fill="#190207" />
+          </svg>
+        </div>
+
+        <!-- Stage Planks -->
+        <div class="w-full h-3 bg-[#753812] border-t-2 border-[#d4af37]"></div>
+      </div>
+
+      <div class="pixel-parchment p-3.5 space-y-1">
+        <p id="cadenza-act-desc" class="font-mono text-xs text-parchment-ink">
+          Act I: Stage Cat kicks off a jaunty cadenza step with brass &amp; piano runs!
+        </p>
+        <p class="font-mono text-xs font-bold text-emerald-800">
+          ★ Cadenza Encore Reward: +40 Obby Coins &amp; Full Applause!
+        </p>
+      </div>
+
+      <button id="btn-close-cadenza" type="button" class="pixel-btn bg-brass-base px-5 py-2 font-serifHeading text-xs font-bold text-velvet-dark cursor-pointer">
+        Encore Complete • Bow
       </button>
     </div>
   </div>
@@ -2101,7 +2198,7 @@
         </form>
 
         <div class="flex flex-wrap items-center justify-center md:justify-end gap-3 font-mono text-xs">
-          <span id="secret-code-feedback" class="text-brass-light">Try a musical word, juror name, or hidden code...</span>
+          <span id="secret-code-feedback" class="text-brass-light">Try a musical word, juror sprite motif, or hidden code...</span>
           <span class="border border-brass-dark bg-velvet-base px-2.5 py-0.5 text-brass-pale tabular-nums">
             Secrets Discovered: <strong id="secrets-discovered-count">0</strong>
           </span>
@@ -3114,7 +3211,7 @@
       });
 
       /* ---------------------------------------------------------------------
-         7. MINI-GAME 1: GOLDEN NOTE CATCH (3 LIVES, ENHANCED HARD GIMMICKS + ???)
+         7. MINI-GAME 1: GOLDEN NOTE CATCH
          --------------------------------------------------------------------- */
       const catchCanvas = document.getElementById('encore-game-canvas');
       const catchCtx = catchCanvas ? catchCanvas.getContext('2d') : null;
@@ -4592,7 +4689,7 @@
       const btnCloseBakery = document.getElementById('btn-close-bakery');
       const chefCatThief = document.getElementById('chef-cat-thief');
 
-      let obbyStageMode = '1'; // '1', '2', '3', 'endless'
+      let obbyStageMode = '1';
       let unlockedStageNum = 1;
       let obbyCoins = 20;
       let hasSpringPedal = false;
@@ -4768,7 +4865,6 @@
         osc.stop(ctx.currentTime + 1.55);
       }
 
-      // Clicking the stage cat triggers ONLY the creepy eye cutscene and fades cleanly back to the playbill (never opens the obby)
       let creepyCutsceneActive = false;
       let creepyTimers = [];
 
@@ -4942,7 +5038,6 @@
         obbyHurtCooldown = 0;
         airJumpsLeft = hasDoubleJump ? 1 : 0;
 
-        // Safe starting floor with open abyssal pit flanks & lower abyss pit below y=455
         obbyPlatforms = [
           { x: 70, y: 416, w: 300, h: 18, vx: 0, vy: 0, baseY: 416, ampY: 0, phase: 0, thin: false, theme: 'piano', rotating: false, angle: 0, rotSpeed: 0, lava: false }
         ];
@@ -5173,7 +5268,6 @@
           obbyPlatforms.push({ x: 110, y: -1240, w: 220, h: 18, vx: 0, vy: 0, baseY: -1240, ampY: 0, phase: 0, thin: false, theme: 'piano', rotating: false, angle: 0, rotSpeed: 0, lava: false });
           obbyPickups.push({ x: 220, y: -1264, kind: 'goal', label: 'Grand Master Bakery', collected: false });
         } else {
-          // Endless Mode
           obbyGoalY = -999999;
           addRandomEndlessChunk(354, -900);
         }
@@ -5248,6 +5342,7 @@
         }
       });
       window.addEventListener('keyup', (e) => {
+        if (!obbyRunning) return;
         if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') obbyKeys.left = false;
         if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') obbyKeys.right = false;
       });
@@ -5321,7 +5416,6 @@
         saveObbyProgress();
       }
 
-      // Helper to render musical instrument & note-decorated platforms
       function drawMusicalPlatform(ctx, p, py, tick) {
         ctx.save();
         if (p.rotating) {
@@ -5329,7 +5423,6 @@
           const cy = py + p.h * 0.5;
           ctx.translate(cx, cy);
           ctx.rotate(p.angle || 0);
-          // Rotating Conductor Baton & Double Music Bar Platform
           ctx.fillStyle = '#78350f';
           ctx.fillRect(-p.w * 0.5, -p.h * 0.5, p.w, p.h);
           ctx.fillStyle = '#f7dc7c';
@@ -5337,7 +5430,6 @@
           ctx.fillStyle = '#fff9e8';
           ctx.fillRect(-p.w * 0.5, -3, 12, 6);
           ctx.fillRect(p.w * 0.5 - 12, -3, 12, 6);
-          // Center Treble Pivot Hub
           ctx.fillStyle = '#771024';
           ctx.fillRect(-7, -7, 14, 14);
           ctx.strokeStyle = '#fff1b8';
@@ -5366,7 +5458,6 @@
         }
 
         if (p.theme === 'piano') {
-          // Grand Piano Keyboard Platform
           ctx.fillStyle = '#190207';
           ctx.fillRect(p.x, py, p.w, p.h);
           ctx.fillStyle = '#fff9e8';
@@ -5378,7 +5469,6 @@
           ctx.fillStyle = '#d4af37';
           ctx.fillRect(p.x, py, p.w, 2);
         } else if (p.theme === 'harp') {
-          // Golden Concert Harp Ledge
           ctx.fillStyle = '#92400e';
           ctx.fillRect(p.x, py, p.w, p.h);
           ctx.fillStyle = '#f7dc7c';
@@ -5388,21 +5478,17 @@
             ctx.fillRect(sx, py + 5, 2, p.h - 6);
           }
         } else if (p.theme === 'brass') {
-          // Brass Trumpet / French Horn Ledge
           ctx.fillStyle = '#b45309';
           ctx.fillRect(p.x, py + 2, p.w - 8, p.h - 4);
           ctx.fillStyle = '#facc15';
           ctx.fillRect(p.x + 2, py + 3, p.w - 10, 4);
-          // Flared Horn Bell
           ctx.fillStyle = '#fef08a';
           ctx.fillRect(p.x + p.w - 10, py - 2, 10, p.h + 4);
-          // Valves
           ctx.fillStyle = '#fff9e8';
           ctx.fillRect(p.x + 14, py - 2, 3, 4);
           ctx.fillRect(p.x + 20, py - 2, 3, 4);
           ctx.fillRect(p.x + 26, py - 2, 3, 4);
         } else if (p.theme === 'violin') {
-          // Violin / Cello Fingerboard Ledge
           ctx.fillStyle = '#7c2d12';
           ctx.fillRect(p.x, py, p.w, p.h);
           ctx.fillStyle = '#b45309';
@@ -5411,7 +5497,6 @@
           ctx.fillRect(p.x + 4, py + 4, p.w - 8, 1);
           ctx.fillRect(p.x + 4, py + 8, p.w - 8, 1);
         } else if (p.theme === 'drum') {
-          // Snare / Timpani Drum Ledge
           ctx.fillStyle = '#fff9e8';
           ctx.fillRect(p.x, py, p.w, 4);
           ctx.fillStyle = '#771024';
@@ -5426,7 +5511,6 @@
           }
           ctx.stroke();
         } else {
-          // Sheet Music Scroll with Printed Notes
           ctx.fillStyle = '#ead5a6';
           ctx.fillRect(p.x, py, p.w, p.h);
           ctx.fillStyle = '#7d5b10';
@@ -5453,7 +5537,6 @@
             addRandomEndlessChunk(highestGeneratedY - 62, highestGeneratedY - 750);
           }
 
-          // Smooth, controlled, less twitchy horizontal movement with acceleration & clean friction
           const maxRunSpeed = 2.95;
           const accel = onGround ? 0.42 : 0.30;
           const friction = onGround ? 0.76 : 0.88;
@@ -5477,7 +5560,6 @@
             playerVx = 0;
           }
 
-          // Carry player smoothly if standing on a moving or rotating platform
           if (onGround && standingPlatformRef) {
             playerX += standingPlatformRef.vx || 0;
             if (standingPlatformRef.rotating) {
@@ -5496,7 +5578,6 @@
           onGround = false;
           standingPlatformRef = null;
 
-          // Update moving & rotating platforms + check solid landing
           obbyPlatforms.forEach((p) => {
             if (p.vx) {
               p.x += p.vx;
@@ -5507,7 +5588,6 @@
             }
             if (p.rotating) {
               p.angle = (p.angle || 0) + (p.rotSpeed || 0.02);
-              // Keep rotating baton angle within a walkable tilt wave or full 360 rotation
               const pCx = p.x + p.w * 0.5;
               const halfSpan = p.w * 0.5;
               const cosA = Math.cos(p.angle);
@@ -5542,7 +5622,6 @@
             }
           });
 
-          // Coyote time & jump buffer handling for crisp, reliable jumps
           if (onGround) {
             coyoteFrames = 6;
           } else if (coyoteFrames > 0) {
@@ -5563,20 +5642,16 @@
             }
           }
 
-          // Keep camera centered vertically on the player continuously while climbing AND descending
           const targetCamY = (h * 0.52) - playerY;
           cameraY += (targetCamY - cameraY) * 0.16;
 
-          // Abyssal Pit Hazard below y = 458 (respawns at stage or bounces via Shield)
           if (playerY > 458) {
             damageOrShieldPlayer('Fell into the Abyssal Pit', true);
           }
 
-          // Draw Concert Tower Background with Musical Notes, Clefs & Staff Lines
           obbyCtx.fillStyle = '#140105';
           obbyCtx.fillRect(0, 0, w, h);
 
-          // Decorative Grand Staff Lines & Organ Pipes
           obbyCtx.fillStyle = 'rgba(212, 175, 55, 0.08)';
           for (let ox = 24; ox < w; ox += 84) {
             obbyCtx.fillRect(ox, 0, 10, h);
@@ -5595,7 +5670,6 @@
               obbyCtx.lineTo(w - 14, sy + line * 6);
               obbyCtx.stroke();
             }
-            // Pixel Treble Clef & Floating Eighth Notes along staff
             const clefX = 28 + Math.abs(Math.round(syWorld * 0.17)) % (w - 90);
             obbyCtx.fillStyle = 'rgba(247, 220, 124, 0.28)';
             obbyCtx.fillRect(clefX, sy - 6, 3, 34);
@@ -5608,7 +5682,6 @@
             obbyCtx.fillRect(noteX + 6, sy - 2, 5, 3);
           }
 
-          // Tower Side Walls
           obbyCtx.fillStyle = '#380612';
           obbyCtx.fillRect(0, 0, 14, h);
           obbyCtx.fillRect(w - 14, 0, 14, h);
@@ -5616,7 +5689,6 @@
           obbyCtx.fillRect(14, 0, 2, h);
           obbyCtx.fillRect(w - 16, 0, 2, h);
 
-          // Draw Abyssal Flame Pit at bottom (world y = 458)
           const pitScreenY = Math.round(458 + cameraY);
           if (pitScreenY < h + 40) {
             obbyCtx.fillStyle = '#450a0a';
@@ -5630,14 +5702,12 @@
             }
           }
 
-          // Draw Platforms (Musical Instruments & Rotating Batons & Lava Bricks)
           obbyPlatforms.forEach((p) => {
             const py = Math.round(p.y + cameraY);
             if (py < -45 || py > h + 45) return;
             drawMusicalPlatform(obbyCtx, p, py, obbyTick);
           });
 
-          // Draw & Check Spikes
           obbySpikes.forEach((sp) => {
             const sy = Math.round(sp.y + cameraY);
             if (sy < -20 || sy > h + 20) return;
@@ -5657,14 +5727,12 @@
             }
           });
 
-          // Draw & Check Lava Brick Volume Collision (sides/underside)
           obbyLavaBricks.forEach((lb) => {
             if (playerX + 7 > lb.x && playerX - 7 < lb.x + lb.w && playerY + 12 > lb.y && playerY - 12 < lb.y + lb.h) {
               damageOrShieldPlayer('Burned by Lava Brick', false);
             }
           });
 
-          // Update & Draw Brass Cannons + Cannonball Notes
           obbyCannons.forEach((can) => {
             const cy = Math.round(can.y + cameraY);
             can.cooldown -= 1;
@@ -5677,7 +5745,6 @@
               });
             }
             if (cy >= -30 && cy <= h + 30) {
-              // Brass Tuba Cannon Sprite
               obbyCtx.fillStyle = '#78350f';
               obbyCtx.fillRect(can.x - 8, cy + 4, 16, 10);
               obbyCtx.fillStyle = '#d4af37';
@@ -5709,7 +5776,6 @@
             }
           }
 
-          // Update & Draw Rotating Lasers
           obbyLasers.forEach((las) => {
             las.angle += las.speed;
             const ly = Math.round(las.cy + cameraY);
@@ -5752,7 +5818,6 @@
             }
           });
 
-          // Update & Draw Discord X & Pendulum Hazards
           obbyHazards.forEach((hz) => {
             if (hz.kind === 'pendulum') {
               const swing = Math.sin(obbyTick * 0.055 + hz.phase) * 0.85;
@@ -5791,7 +5856,6 @@
             }
           });
 
-          // Pickups & Stage Goal
           obbyPickups.forEach((item) => {
             if (item.collected) return;
             if (hasMagnetClef && item.kind !== 'goal') {
@@ -5859,7 +5923,6 @@
             }
           });
 
-          // Draw Player (Top-Hat Musical Note Character + Shield Aura)
           const px = Math.round(playerX);
           const py = Math.round(playerY + cameraY);
 
@@ -6104,7 +6167,6 @@
         if (!ctx) return;
         const now = ctx.currentTime;
 
-        // Expressive "MEOWW!!" slide
         const meowOsc = ctx.createOscillator();
         const meowGain = ctx.createGain();
         meowOsc.type = 'triangle';
@@ -6118,7 +6180,6 @@
         meowOsc.start(now);
         meowOsc.stop(now + 0.54);
 
-        // Cute celebratory "♪" two-note chiptune chime right after the meow
         const jingleNotes = [880, 1174.66];
         jingleNotes.forEach((freq, idx) => {
           const osc = ctx.createOscillator();
@@ -6135,18 +6196,15 @@
         });
       }
 
-      // Draw empty plate with sparkling crumbs after Chef Cat snatches the dessert
       function renderEmptyStolenPlateWithSparkles() {
         if (!bakeryCanvas || !bakeryCtx) return;
         const w = bakeryCanvas.width;
         const h = bakeryCanvas.height;
         bakeryCtx.imageSmoothingEnabled = false;
 
-        // Parchment backdrop
         bakeryCtx.fillStyle = '#fff9e8';
         bakeryCtx.fillRect(0, 0, w, h);
 
-        // Empty Silver Dessert Plate
         bakeryCtx.fillStyle = '#e2e8f0';
         bakeryCtx.fillRect(50, 182, 220, 16);
         bakeryCtx.fillStyle = '#cbd5e1';
@@ -6154,7 +6212,6 @@
         bakeryCtx.fillStyle = '#f8fafc';
         bakeryCtx.fillRect(62, 184, 196, 4);
 
-        // Leftover Pastry Crumbs on the Plate
         const crumbs = [
           { x: 96, y: 178, w: 5, h: 4, c: '#d97706' },
           { x: 128, y: 179, w: 4, h: 3, c: '#b45309' },
@@ -6168,7 +6225,6 @@
           bakeryCtx.fillRect(cr.x, cr.y, cr.w, cr.h);
         });
 
-        // Pixel Crumb Sparkles & Motion Poof Lines Where the Dessert Used to Be
         const sparkles = [
           { x: 108, y: 132, c: '#facc15', s: 4 },
           { x: 160, y: 108, c: '#fff1b8', s: 5 },
@@ -6200,7 +6256,6 @@
           chefHeistInProgress = true;
           btnCloseBakery.disabled = true;
 
-          // Capture live pixel snapshot of the user's decorated dessert before clearing plate
           const dessertSnapshotUrl = bakeryCanvas ? bakeryCanvas.toDataURL('image/png') : '';
           if (chefHeistDessertImg && dessertSnapshotUrl) {
             chefHeistDessertImg.src = dessertSnapshotUrl;
@@ -6211,13 +6266,11 @@
 
           playCatMeowSound();
 
-          // Show fullscreen Chef Cat heist cutscene
           if (chefCatHeistOverlay) {
             chefCatHeistOverlay.classList.remove('hidden');
             chefCatHeistOverlay.style.opacity = '1';
           }
 
-          // Restart keyframe animations cleanly
           [
             { el: chefHeistActor, cls: 'chef-heist-cat-anim' },
             { el: chefHeistSpeech, cls: 'chef-heist-speech-anim' },
@@ -6230,7 +6283,6 @@
             el.classList.add(cls);
           });
 
-          // At the snatch apex (~520ms), lift the dessert off the plate leaving crumb sparkles
           setTimeout(() => {
             renderEmptyStolenPlateWithSparkles();
             if (bakeryStatus) {
@@ -6238,7 +6290,6 @@
             }
           }, 520);
 
-          // Automatically close the bakery overlay at the end of the sequence
           setTimeout(() => {
             if (chefCatHeistOverlay) {
               chefCatHeistOverlay.classList.add('hidden');
@@ -6259,7 +6310,7 @@
       window.__hallGalleryItems = galleryItems;
 
       /* ---------------------------------------------------------------------
-         12. INTERACTIVE COMPOSERS, KONAMI OVATION & SECRET CODES VAULT
+         12. INTERACTIVE COMPOSERS, KONAMI OVATION, RARE CUTSCENES & GRANDCADENZA
          --------------------------------------------------------------------- */
       // A. fyrlorn Sprite Frame: Mozart Sonata No. 16 in C Major, K. 545 Intro + Emotes
       const btnFyrlornSprite = document.getElementById('btn-fyrlorn-sprite');
@@ -6271,15 +6322,14 @@
         const ctx = getCtx();
         if (!ctx) return;
         const now = ctx.currentTime;
-        // Opening motif of Mozart K. 545 in C Major (Melody + light Alberti bass)
         const melody = [
-          { f: 523.25, t: 0.00, d: 0.34 }, // C5
-          { f: 659.25, t: 0.36, d: 0.17 }, // E5
-          { f: 783.99, t: 0.54, d: 0.17 }, // G5
-          { f: 493.88, t: 0.72, d: 0.26 }, // B4
-          { f: 523.25, t: 1.00, d: 0.11 }, // C5
-          { f: 587.33, t: 1.12, d: 0.11 }, // D5
-          { f: 523.25, t: 1.24, d: 0.32 }  // C5
+          { f: 523.25, t: 0.00, d: 0.34 },
+          { f: 659.25, t: 0.36, d: 0.17 },
+          { f: 783.99, t: 0.54, d: 0.17 },
+          { f: 493.88, t: 0.72, d: 0.26 },
+          { f: 523.25, t: 1.00, d: 0.11 },
+          { f: 587.33, t: 1.12, d: 0.11 },
+          { f: 523.25, t: 1.24, d: 0.32 }
         ];
         const alberti = [
           { f: 261.63, t: 0.00 }, { f: 392.00, t: 0.12 }, { f: 329.63, t: 0.24 }, { f: 392.00, t: 0.36 },
@@ -6332,36 +6382,40 @@
         btnFyrlornSprite.addEventListener('click', triggerFyrlornInteraction);
       }
 
-      // B. Jewell's Minion Sprite Frame: Bohemian Rhapsody Riff + Emotes + Double-Click Lightning Strike to Ashes
+      // B. Jewell's Minion Sprite Frame: Fandango Melody + Emotes + Double-Click Lightning Strike to Ashes
       const btnJewellSprite = document.getElementById('btn-jewell-sprite');
       const jewellEmoteBadge = document.getElementById('jewell-emote-badge');
       const jewellLightningSvg = document.getElementById('jewell-lightning-svg');
       const jewellMinionNormal = document.getElementById('jewell-minion-normal');
       const jewellMinionAshes = document.getElementById('jewell-minion-ashes');
-      const JEWELL_EMOTES = ['🍌', '🕶️', '👑', '🎤', '💦'];
+      const JEWELL_EMOTES = ['🍌', '🕶️', '👑', '💃', '⚡'];
       let jewellEmoteIdx = -1;
       let jewellIsAshes = false;
       let jewellClickTimer = null;
       let jewellRestoreTimer = null;
 
-      function playBohemianRhapsodyRiff() {
+      function playFandangoMelody() {
         const ctx = getCtx();
         if (!ctx) return;
         const now = ctx.currentTime;
-        // Iconic "Is this the real life? / Mama, just killed a man / Galileo" piano & vocal motif
-        const phrase = [
-          { f: 349.23, t: 0.00, d: 0.22 }, // F4 ("Is")
-          { f: 392.00, t: 0.23, d: 0.22 }, // G4 ("this")
-          { f: 440.00, t: 0.46, d: 0.22 }, // A4 ("the")
-          { f: 466.16, t: 0.69, d: 0.34 }, // Bb4 ("real")
-          { f: 392.00, t: 1.05, d: 0.45 }, // G4 ("life?")
-          { f: 587.33, t: 1.56, d: 0.22 }, // D5 ("Ma-")
-          { f: 523.25, t: 1.80, d: 0.36 }, // C5 ("-ma...")
-          { f: 466.16, t: 2.20, d: 0.24 }, // Bb4
-          { f: 440.00, t: 2.46, d: 0.36 }  // A4
+        // Lively 3/4 Baroque-Spanish Fandango dance phrase in A minor / E Phrygian cadence
+        const melody = [
+          { f: 440.00, t: 0.00, d: 0.18 }, // A4
+          { f: 523.25, t: 0.19, d: 0.18 }, // C5
+          { f: 659.25, t: 0.38, d: 0.24 }, // E5
+          { f: 587.33, t: 0.64, d: 0.16 }, // D5
+          { f: 523.25, t: 0.81, d: 0.16 }, // C5
+          { f: 493.88, t: 0.98, d: 0.28 }, // B4
+          { f: 659.25, t: 1.32, d: 0.18 }, // E5
+          { f: 783.99, t: 1.51, d: 0.18 }, // G5
+          { f: 880.00, t: 1.70, d: 0.24 }, // A5
+          { f: 783.99, t: 1.96, d: 0.16 }, // G5
+          { f: 659.25, t: 2.13, d: 0.16 }, // E5
+          { f: 659.25, t: 2.30, d: 0.38 }  // E5 cadence
         ];
+        const castanetPulse = [0.00, 0.38, 0.64, 1.32, 1.70, 1.96];
 
-        phrase.forEach((n) => {
+        melody.forEach((n) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'triangle';
@@ -6373,13 +6427,25 @@
           osc.start(now + n.t);
           osc.stop(now + n.t + n.d + 0.02);
         });
+
+        castanetPulse.forEach((bt) => {
+          const bass = ctx.createOscillator();
+          const bGain = ctx.createGain();
+          bass.type = 'square';
+          bass.frequency.setValueAtTime(110.0, now + bt);
+          bGain.gain.setValueAtTime(0.035, now + bt);
+          bGain.gain.exponentialRampToValueAtTime(0.001, now + bt + 0.11);
+          bass.connect(bGain);
+          bGain.connect(ctx.destination);
+          bass.start(now + bt);
+          bass.stop(now + bt + 0.12);
+        });
       }
 
       function playThunderCrackSound() {
         const ctx = getCtx();
         if (!ctx) return;
         const now = ctx.currentTime;
-        // White noise thunder burst
         const bufferSize = Math.floor(ctx.sampleRate * 0.75);
         const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
         const data = buffer.getChannelData(0);
@@ -6403,7 +6469,6 @@
         gain.connect(ctx.destination);
         noise.start(now);
 
-        // Electric zap pitch drop
         const zap = ctx.createOscillator();
         const zapGain = ctx.createGain();
         zap.type = 'sawtooth';
@@ -6448,7 +6513,7 @@
           void btnJewellSprite.offsetWidth;
           btnJewellSprite.classList.add('composer-sprite-bounce');
         }
-        playBohemianRhapsodyRiff();
+        playFandangoMelody();
       }
 
       function triggerJewellLightningStrike() {
@@ -6612,7 +6677,6 @@
       }
       requestAnimationFrame(loopKonamiConfetti);
 
-      // Global Konami Code Sequence Listener
       const KONAMI_SEQUENCE = [
         'arrowup', 'arrowup',
         'arrowdown', 'arrowdown',
@@ -6638,67 +6702,178 @@
         }
       });
 
-      // D. Rare Secret Cutscene ("MIDNIGHT SYMPHONY OF STARS")
+      // D. Distinct Styled Rare Secret Cutscenes (NOCTURNE, STARLIGHT, CRESCENDO, OVERTURE, SYMPHONY)
       const rareSymphonyOverlay = document.getElementById('rare-symphony-overlay');
       const rareSymphonyCanvas = document.getElementById('rare-symphony-canvas');
       const rareSymphonyCtx = rareSymphonyCanvas ? rareSymphonyCanvas.getContext('2d') : null;
+      const rareSymphonyCard = document.getElementById('rare-symphony-card');
+      const rareMotifIcon = document.getElementById('rare-motif-icon');
       const rareCodeBadge = document.getElementById('rare-code-badge');
+      const rareSymphonyTitle = document.getElementById('rare-symphony-title');
+      const rareSymphonySubtitle = document.getElementById('rare-symphony-subtitle');
+      const rareSymphonyQuote = document.getElementById('rare-symphony-quote');
+      const rareBeamLeft = document.getElementById('rare-beam-left');
+      const rareBeamRight = document.getElementById('rare-beam-right');
       const btnCloseRareSymphony = document.getElementById('btn-close-rare-symphony');
+
+      const RARE_CUTSCENE_THEMES = {
+        NOCTURNE: {
+          themeStyle: 'nocturne',
+          overlayBg: 'bg-[#050818]/95',
+          cardBg: 'bg-[#0b1330]/95',
+          badgeBg: 'bg-[#172554] text-[#93c5fd] border-[#93c5fd]',
+          titleColor: 'text-[#bfdbfe]',
+          beamGrad: 'from-[#93c5fd]/25 via-[#38bdf8]/10 to-transparent',
+          title: 'VELVET NOCTURNE IN MIDNIGHT',
+          subtitle: 'Moonlit Piano Reverie Over Silent Balconies',
+          quote: '"Softly across the darkened hall, a lone nocturne breathes silver light into every shadow."',
+          notes: [329.63, 392.00, 493.88, 659.25, 587.33, 493.88, 392.00, 329.63],
+          waveType: 'sine',
+          iconSvg: `<svg class="w-6 h-6" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="8" y="2" width="5" height="12" fill="#fde68a"/><rect x="11" y="3" width="3" height="10" fill="#0b1330"/></svg>`
+        },
+        STARLIGHT: {
+          themeStyle: 'starlight',
+          overlayBg: 'bg-[#090318]/95',
+          cardBg: 'bg-[#1a0938]/95',
+          badgeBg: 'bg-[#3b0764] text-[#f5d0fe] border-[#f5d0fe]',
+          titleColor: 'text-[#fae8ff]',
+          beamGrad: 'from-[#f5d0fe]/25 via-[#c084fc]/10 to-transparent',
+          title: 'CELESTIAL STARLIGHT FINALE',
+          subtitle: 'Shooting Comets & Astral Chimes',
+          quote: '"High above the brass rafters, stardust dances in time with a celestial choir."',
+          notes: [587.33, 739.99, 880.00, 1174.66, 1479.98, 1174.66, 880.00],
+          waveType: 'triangle',
+          iconSvg: `<svg class="w-6 h-6" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="14" fill="#facc15"/><rect x="1" y="7" width="14" height="2" fill="#facc15"/><rect x="4" y="4" width="8" height="8" fill="#fff1b8"/></svg>`
+        },
+        CRESCENDO: {
+          themeStyle: 'crescendo',
+          overlayBg: 'bg-[#180207]/95',
+          cardBg: 'bg-[#360511]/95',
+          badgeBg: 'bg-[#771024] text-[#fff1b8] border-[#f7dc7c]',
+          titleColor: 'text-[#fff1b8]',
+          beamGrad: 'from-[#fb7185]/30 via-[#facc15]/12 to-transparent',
+          title: 'FORTISSIMO GRAND CRESCENDO',
+          subtitle: 'Rising Thunder of Brass, Timpani & Choir',
+          quote: '"From whisper to triumphant roar—every instrument swells toward a golden peak!"',
+          notes: [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50, 1318.51],
+          waveType: 'sawtooth',
+          iconSvg: `<svg class="w-6 h-6" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="11" width="3" height="3" fill="#fb7185"/><rect x="6" y="8" width="3" height="6" fill="#facc15"/><rect x="10" y="4" width="4" height="10" fill="#fff1b8"/></svg>`
+        },
+        OVERTURE: {
+          themeStyle: 'overture',
+          overlayBg: 'bg-[#140a02]/95',
+          cardBg: 'bg-[#2b1504]/95',
+          badgeBg: 'bg-[#78350f] text-[#fef08a] border-[#facc15]',
+          titleColor: 'text-[#fef08a]',
+          beamGrad: 'from-[#facc15]/28 via-[#fb923c]/12 to-transparent',
+          title: 'ROYAL CURTAIN OVERTURE',
+          subtitle: 'The Opening Fanfare of the Grand Hall',
+          quote: '"Before the first note falls, anticipation shimmers like gold leaf on velvet curtains."',
+          notes: [392.00, 523.25, 659.25, 783.99, 659.25, 783.99, 1046.50],
+          waveType: 'square',
+          iconSvg: `<svg class="w-6 h-6" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="4" height="12" fill="#9d1a33"/><rect x="10" y="2" width="4" height="12" fill="#9d1a33"/><rect x="6" y="2" width="4" height="4" fill="#d4af37"/></svg>`
+        },
+        SYMPHONY: {
+          themeStyle: 'symphony',
+          overlayBg: 'bg-[#060212]/95',
+          cardBg: 'bg-[#120624]/95',
+          badgeBg: 'bg-[#31105c] text-[#fff1b8] border-[#fff1b8]',
+          titleColor: 'text-[#fff1b8]',
+          beamGrad: 'from-[#fff1b8]/25 via-[#d4af37]/10 to-transparent',
+          title: 'MIDNIGHT SYMPHONY OF STARS',
+          subtitle: 'Beneath the Celestial Concert Dome',
+          quote: '"Every melody composed in earnest echoes long after the velvet curtains close—illuminating the hall like constellations in midnight velvet."',
+          notes: [523.25, 659.25, 783.99, 987.77, 1174.66, 1567.98, 1318.51, 1046.50, 1567.98],
+          waveType: 'sine',
+          iconSvg: `<svg class="w-6 h-6" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="4" y="9" width="4" height="4" fill="#f7dc7c"/><rect x="7" y="3" width="2" height="9" fill="#f7dc7c"/><rect x="9" y="3" width="4" height="3" fill="#fff1b8"/></svg>`
+        }
+      };
+
       let rareSymphonyActive = false;
+      let rareActiveTheme = RARE_CUTSCENE_THEMES.SYMPHONY;
       let rareStars = [];
       let rareComets = [];
       let rareTick = 0;
 
-      function playCelestialArpeggio() {
+      function playThemedArpeggio(themeCfg) {
         const ctx = getCtx();
         if (!ctx) return;
         const now = ctx.currentTime;
-        const notes = [523.25, 659.25, 783.99, 987.77, 1174.66, 1567.98, 1318.51, 1046.50, 1567.98];
+        const notes = themeCfg.notes || RARE_CUTSCENE_THEMES.SYMPHONY.notes;
+        const wave = themeCfg.waveType || 'sine';
+        const vol = wave === 'sawtooth' ? 0.045 : (wave === 'square' ? 0.04 : 0.075);
+
         notes.forEach((freq, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
-          osc.type = 'sine';
-          const st = now + idx * 0.16;
+          osc.type = wave;
+          const st = now + idx * 0.15;
           osc.frequency.setValueAtTime(freq, st);
-          gain.gain.setValueAtTime(0.08, st);
-          gain.gain.exponentialRampToValueAtTime(0.0008, st + 0.65);
+          gain.gain.setValueAtTime(vol, st);
+          gain.gain.exponentialRampToValueAtTime(0.0008, st + 0.62);
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start(st);
-          osc.stop(st + 0.68);
+          osc.stop(st + 0.65);
         });
+      }
+
+      function applyRareThemeVisuals(cfg, codeWord) {
+        rareActiveTheme = cfg;
+        if (rareSymphonyOverlay) {
+          rareSymphonyOverlay.className = `fixed inset-0 z-[96] flex items-center justify-center ${cfg.overlayBg} p-4 overflow-hidden`;
+        }
+        if (rareSymphonyCard) {
+          rareSymphonyCard.className = `relative z-[98] pixel-box-brass pixel-corners max-w-xl w-full p-6 sm:p-8 text-center space-y-5 ${cfg.cardBg}`;
+        }
+        if (rareCodeBadge) {
+          rareCodeBadge.className = `inline-block border-2 px-3 py-1 font-mono text-xs font-bold ${cfg.badgeBg}`;
+          rareCodeBadge.textContent = `✦ RARE SECRET • ${codeWord} ✦`;
+        }
+        if (rareSymphonyTitle) {
+          rareSymphonyTitle.className = `font-display text-base sm:text-2xl ${cfg.titleColor} leading-relaxed`;
+          rareSymphonyTitle.textContent = cfg.title;
+        }
+        if (rareSymphonySubtitle) rareSymphonySubtitle.textContent = cfg.subtitle;
+        if (rareSymphonyQuote) rareSymphonyQuote.textContent = cfg.quote;
+        if (rareMotifIcon) rareMotifIcon.innerHTML = cfg.iconSvg || '';
+        if (rareBeamLeft) {
+          rareBeamLeft.className = `ovation-beam-left absolute -top-12 left-[18%] w-48 h-[130vh] bg-gradient-to-b ${cfg.beamGrad}`;
+        }
+        if (rareBeamRight) {
+          rareBeamRight.className = `ovation-beam-right absolute -top-12 right-[18%] w-48 h-[130vh] bg-gradient-to-b ${cfg.beamGrad}`;
+        }
       }
 
       function triggerRareSymphonyCutscene(codeWord) {
         if (!rareSymphonyOverlay) return;
+        const cfg = RARE_CUTSCENE_THEMES[codeWord] || RARE_CUTSCENE_THEMES.SYMPHONY;
+        applyRareThemeVisuals(cfg, codeWord);
+
         rareSymphonyActive = true;
         rareTick = 0;
-        if (rareCodeBadge) rareCodeBadge.textContent = codeWord;
 
         obbyCoins += 50;
         updateObbyHud();
         saveObbyProgress();
-        playCelestialArpeggio();
+        playThemedArpeggio(cfg);
 
         if (rareSymphonyCanvas) {
           rareSymphonyCanvas.width = window.innerWidth;
           rareSymphonyCanvas.height = window.innerHeight;
-          rareStars = Array.from({ length: 90 }, () => ({
+          rareStars = Array.from({ length: 95 }, () => ({
             x: Math.random() * rareSymphonyCanvas.width,
             y: Math.random() * rareSymphonyCanvas.height,
             size: Math.random() < 0.3 ? 4 : 2,
             phase: Math.random() * Math.PI * 2
           }));
-          rareComets = Array.from({ length: 5 }, (_, idx) => ({
+          rareComets = Array.from({ length: 6 }, (_, idx) => ({
             x: Math.random() * rareSymphonyCanvas.width,
-            y: -40 - idx * 140,
-            vx: -3.6 - Math.random() * 2,
-            vy: 3.2 + Math.random() * 1.8
+            y: -40 - idx * 130,
+            vx: (cfg.themeStyle === 'crescendo' ? 3.8 : -3.6) - Math.random() * 1.6,
+            vy: 3.1 + Math.random() * 1.9
           }));
         }
-
-        rareSymphonyOverlay.classList.remove('hidden');
-        rareSymphonyOverlay.classList.add('flex');
       }
 
       function closeRareSymphonyCutscene() {
@@ -6718,33 +6893,77 @@
           const w = rareSymphonyCanvas.width;
           const h = rareSymphonyCanvas.height;
           rareSymphonyCtx.clearRect(0, 0, w, h);
+          const styleKey = rareActiveTheme.themeStyle || 'symphony';
 
-          // Twinkling Stars
+          // Stars / Sparks
           rareStars.forEach((s) => {
             const bright = Math.sin(rareTick * 0.08 + s.phase) > 0;
-            rareSymphonyCtx.fillStyle = bright ? '#fff1b8' : '#93c5fd';
+            if (styleKey === 'nocturne') {
+              rareSymphonyCtx.fillStyle = bright ? '#93c5fd' : '#38bdf8';
+            } else if (styleKey === 'starlight') {
+              rareSymphonyCtx.fillStyle = bright ? '#f5d0fe' : '#facc15';
+            } else if (styleKey === 'crescendo') {
+              rareSymphonyCtx.fillStyle = bright ? '#fb7185' : '#facc15';
+            } else if (styleKey === 'overture') {
+              rareSymphonyCtx.fillStyle = bright ? '#fef08a' : '#d4af37';
+            } else {
+              rareSymphonyCtx.fillStyle = bright ? '#fff1b8' : '#93c5fd';
+            }
             rareSymphonyCtx.fillRect(Math.round(s.x), Math.round(s.y), s.size, s.size);
           });
 
-          // Golden Glowing Sheet-Music Staff Waves
-          rareSymphonyCtx.strokeStyle = 'rgba(247, 220, 124, 0.22)';
-          rareSymphonyCtx.lineWidth = 2;
-          for (let line = 0; line < 5; line++) {
+          // Distinct Motif Layer per Rare Code
+          if (styleKey === 'nocturne') {
+            // Crescent Moon in upper right
+            const mx = Math.round(w * 0.82);
+            const my = Math.round(h * 0.2);
+            rareSymphonyCtx.fillStyle = '#fef08a';
             rareSymphonyCtx.beginPath();
-            for (let sx = 0; sx <= w; sx += 24) {
-              const sy = h * 0.22 + line * 10 + Math.sin(sx * 0.012 + rareTick * 0.04) * 14;
-              if (sx === 0) rareSymphonyCtx.moveTo(sx, sy);
-              else rareSymphonyCtx.lineTo(sx, sy);
+            rareSymphonyCtx.arc(mx, my, 26, 0, Math.PI * 2);
+            rareSymphonyCtx.fill();
+            rareSymphonyCtx.fillStyle = '#050818';
+            rareSymphonyCtx.beginPath();
+            rareSymphonyCtx.arc(mx + 10, my - 5, 22, 0, Math.PI * 2);
+            rareSymphonyCtx.fill();
+          } else if (styleKey === 'crescendo') {
+            // Equalizer / Soundwave Bars rising from bottom
+            const barCount = 22;
+            const barW = Math.max(8, Math.floor(w / barCount));
+            for (let b = 0; b < barCount; b++) {
+              const bh = 28 + Math.abs(Math.sin(rareTick * 0.14 + b * 0.65)) * 120;
+              rareSymphonyCtx.fillStyle = b % 2 === 0 ? 'rgba(251, 113, 133, 0.28)' : 'rgba(250, 204, 21, 0.24)';
+              rareSymphonyCtx.fillRect(b * barW + 2, h - bh, barW - 4, bh);
             }
-            rareSymphonyCtx.stroke();
+          } else if (styleKey === 'overture') {
+            // Twin Velvet Curtains framing left & right edges
+            const curW = Math.min(90, Math.floor(w * 0.12));
+            rareSymphonyCtx.fillStyle = 'rgba(119, 16, 36, 0.65)';
+            rareSymphonyCtx.fillRect(0, 0, curW, h);
+            rareSymphonyCtx.fillRect(w - curW, 0, curW, h);
+            rareSymphonyCtx.fillStyle = 'rgba(212, 175, 55, 0.45)';
+            rareSymphonyCtx.fillRect(curW - 4, 0, 4, h);
+            rareSymphonyCtx.fillRect(w - curW, 0, 4, h);
+          } else {
+            // Glowing Sheet-Music Staff Waves
+            rareSymphonyCtx.strokeStyle = 'rgba(247, 220, 124, 0.22)';
+            rareSymphonyCtx.lineWidth = 2;
+            for (let line = 0; line < 5; line++) {
+              rareSymphonyCtx.beginPath();
+              for (let sx = 0; sx <= w; sx += 24) {
+                const sy = h * 0.22 + line * 10 + Math.sin(sx * 0.012 + rareTick * 0.04) * 14;
+                if (sx === 0) rareSymphonyCtx.moveTo(sx, sy);
+                else rareSymphonyCtx.lineTo(sx, sy);
+              }
+              rareSymphonyCtx.stroke();
+            }
           }
 
-          // Shooting Pixel Comets
+          // Shooting Comets / Rising Sparks
           rareComets.forEach((c) => {
             c.x += c.vx;
             c.y += c.vy;
-            if (c.y > h + 60 || c.x < -60) {
-              c.x = w * 0.3 + Math.random() * (w * 0.8);
+            if (c.y > h + 60 || c.x < -60 || c.x > w + 60) {
+              c.x = w * 0.2 + Math.random() * (w * 0.7);
               c.y = -30;
             }
             for (let tail = 0; tail < 6; tail++) {
@@ -6762,7 +6981,158 @@
       }
       requestAnimationFrame(loopRareSymphony);
 
-      // E. Footer Secret Codes Vault & Discovered Tracker
+      // E. Obscure Multi-Act Dance Cutscene ("GRANDCADENZA" — Stage Cat Dance Showcase)
+      const cadenzaOverlay = document.getElementById('grand-cadenza-overlay');
+      const cadenzaCanvas = document.getElementById('cadenza-stage-canvas');
+      const cadenzaCtx = cadenzaCanvas ? cadenzaCanvas.getContext('2d') : null;
+      const cadenzaCatDancer = document.getElementById('cadenza-cat-dancer');
+      const cadenzaActBadge = document.getElementById('cadenza-act-badge');
+      const cadenzaMoveCallout = document.getElementById('cadenza-move-callout');
+      const cadenzaActDesc = document.getElementById('cadenza-act-desc');
+      const btnCloseCadenza = document.getElementById('btn-close-cadenza');
+
+      let cadenzaActive = false;
+      let cadenzaTick = 0;
+      let cadenzaNotes = [];
+      let cadenzaActTimers = [];
+      let cadenzaAutoCloseTimer = null;
+
+      const CADENZA_ACTS = [
+        {
+          badge: 'ACT I: VELVET TWO-STEP',
+          callout: '♪ TWO-STEP ♪',
+          desc: 'Act I: Stage Cat kicks off a jaunty cadenza step with brass & piano runs!',
+          moveClass: 'cadenza-move-groove',
+          notes: [523.25, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 523.25]
+        },
+        {
+          badge: 'ACT II: TOP-HAT MOONGLIDE',
+          callout: '✦ MOONGLIDE ✦',
+          desc: 'Act II: Stage Cat glides & spins across the spotlight planks in syncopated 3/4 time!',
+          moveClass: 'cadenza-move-spin',
+          notes: [659.25, 783.99, 987.77, 1174.66, 987.77, 783.99, 659.25, 587.33]
+        },
+        {
+          badge: 'ACT III: FINALE BOOGIE',
+          callout: '★ BOOGIE ★',
+          desc: 'Act III: High-kick cadenza finale with rapid arpeggios & stage confetti!',
+          moveClass: 'cadenza-move-boogie',
+          notes: [783.99, 1046.50, 1174.66, 1318.51, 1567.98, 1318.51, 1046.50, 1567.98]
+        }
+      ];
+
+      function playCadenzaActPhrase(actCfg) {
+        const ctx = getCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        actCfg.notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = idx % 2 === 0 ? 'triangle' : 'square';
+          const st = now + idx * 0.14;
+          osc.frequency.setValueAtTime(freq, st);
+          gain.gain.setValueAtTime(idx % 2 === 0 ? 0.08 : 0.04, st);
+          gain.gain.exponentialRampToValueAtTime(0.001, st + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(st);
+          osc.stop(st + 0.24);
+        });
+      }
+
+      function applyCadenzaAct(actIdx) {
+        const cfg = CADENZA_ACTS[actIdx % CADENZA_ACTS.length];
+        if (cadenzaActBadge) cadenzaActBadge.textContent = cfg.badge;
+        if (cadenzaMoveCallout) cadenzaMoveCallout.textContent = cfg.callout;
+        if (cadenzaActDesc) cadenzaActDesc.textContent = cfg.desc;
+        if (cadenzaCatDancer) {
+          cadenzaCatDancer.classList.remove('cadenza-move-groove', 'cadenza-move-spin', 'cadenza-move-boogie');
+          void cadenzaCatDancer.offsetWidth;
+          cadenzaCatDancer.classList.add(cfg.moveClass);
+        }
+        playCadenzaActPhrase(cfg);
+      }
+
+      function clearCadenzaTimers() {
+        cadenzaActTimers.forEach((id) => clearTimeout(id));
+        cadenzaActTimers = [];
+        if (cadenzaAutoCloseTimer) {
+          clearTimeout(cadenzaAutoCloseTimer);
+          cadenzaAutoCloseTimer = null;
+        }
+      }
+
+      function closeGrandCadenzaCutscene() {
+        if (!cadenzaOverlay) return;
+        cadenzaActive = false;
+        clearCadenzaTimers();
+        cadenzaOverlay.classList.add('hidden');
+        cadenzaOverlay.classList.remove('flex');
+      }
+
+      function triggerGrandCadenzaCutscene() {
+        if (!cadenzaOverlay) return;
+        clearCadenzaTimers();
+        cadenzaActive = true;
+        cadenzaTick = 0;
+
+        obbyCoins += 40;
+        updateObbyHud();
+        saveObbyProgress();
+        playPixelApplause();
+
+        if (cadenzaCanvas) {
+          cadenzaCanvas.width = window.innerWidth;
+          cadenzaCanvas.height = window.innerHeight;
+          const colors = ['#f7dc7c', '#f472b6', '#38bdf8', '#fff1b8', '#a855f7'];
+          cadenzaNotes = Array.from({ length: 55 }, () => ({
+            x: Math.random() * cadenzaCanvas.width,
+            y: Math.random() * cadenzaCanvas.height,
+            vy: -1.6 - Math.random() * 2.2,
+            vx: Math.sin(Math.random() * 6) * 1.4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            phase: Math.random() * Math.PI * 2
+          }));
+        }
+
+        cadenzaOverlay.classList.remove('hidden');
+        cadenzaOverlay.classList.add('flex');
+
+        applyCadenzaAct(0);
+        cadenzaActTimers.push(setTimeout(() => { if (cadenzaActive) applyCadenzaAct(1); }, 2200));
+        cadenzaActTimers.push(setTimeout(() => { if (cadenzaActive) applyCadenzaAct(2); }, 4400));
+        cadenzaAutoCloseTimer = setTimeout(closeGrandCadenzaCutscene, 6800);
+      }
+
+      if (btnCloseCadenza) btnCloseCadenza.addEventListener('click', closeGrandCadenzaCutscene);
+
+      function loopCadenzaStage() {
+        if (cadenzaActive && cadenzaCanvas && cadenzaCtx) {
+          cadenzaTick += 1;
+          const w = cadenzaCanvas.width;
+          const h = cadenzaCanvas.height;
+          cadenzaCtx.clearRect(0, 0, w, h);
+
+          cadenzaNotes.forEach((n) => {
+            n.y += n.vy;
+            n.x += Math.sin(cadenzaTick * 0.06 + n.phase) * 1.6;
+            if (n.y < -20) {
+              n.y = h + 16;
+              n.x = Math.random() * w;
+            }
+            const px = Math.round(n.x);
+            const py = Math.round(n.y);
+            cadenzaCtx.fillStyle = n.color;
+            cadenzaCtx.fillRect(px, py, 6, 5);
+            cadenzaCtx.fillRect(px + 4, py - 8, 2, 10);
+            cadenzaCtx.fillRect(px + 6, py - 8, 4, 2);
+          });
+        }
+        requestAnimationFrame(loopCadenzaStage);
+      }
+      requestAnimationFrame(loopCadenzaStage);
+
+      // F. Footer Secret Codes Vault & Discovered Tracker
       const SECRETS_STORAGE_KEY = 'gmh_discovered_secrets_v1';
       const secretCodeForm = document.getElementById('secret-code-form');
       const secretCodeInput = document.getElementById('secret-code-input');
@@ -6801,7 +7171,15 @@
           return;
         }
 
-        // 1. Rare Secret Cutscene Codes
+        if (code === 'GRANDCADENZA') {
+          recordDiscoveredSecret('GRANDCADENZA');
+          if (secretCodeFeedback) {
+            secretCodeFeedback.textContent = '★ OBSCURE ENCORE "GRANDCADENZA"! Stage Cat dances 3 acts! (+40 Coins)';
+          }
+          triggerGrandCadenzaCutscene();
+          return;
+        }
+
         if (RARE_SYMPHONY_CODES.has(code)) {
           recordDiscoveredSecret(`RARE_${code}`);
           if (secretCodeFeedback) {
@@ -6811,7 +7189,6 @@
           return;
         }
 
-        // 2. Konami Cutscene Code
         if (code === 'KONAMI') {
           recordDiscoveredSecret('KONAMI');
           if (secretCodeFeedback) {
@@ -6821,7 +7198,6 @@
           return;
         }
 
-        // 3. Common & Playbill Easter Egg Codes
         if (code === 'ENCORE' || code === 'BRAVO' || code === 'MUSIC' || code === 'PIANO') {
           recordDiscoveredSecret('ENCORE_CHEER');
           play8BitFanfare();
@@ -6876,11 +7252,11 @@
           return;
         }
 
-        if (code === 'BOHEMIAN' || code === 'JEWELL' || code === 'LUDWIG' || code === 'MINION') {
-          recordDiscoveredSecret('JEWELL_BOHEMIAN');
+        if (code === 'FANDANGO' || code === 'JEWELL' || code === 'LUDWIG' || code === 'MINION') {
+          recordDiscoveredSecret('JEWELL_FANDANGO');
           triggerJewellSingleInteraction();
           if (secretCodeFeedback) {
-            secretCodeFeedback.textContent = '🎤 Is this the real life? Playing Bohemian Rhapsody for Jewell!';
+            secretCodeFeedback.textContent = '💃 Playing lively Fandango melody for Jewell!';
           }
           return;
         }
@@ -6894,7 +7270,6 @@
           return;
         }
 
-        // Judge Shoutout Codes
         const judgeCodeMap = {
           EIRA: 'J1',
           RICE: 'J2',
