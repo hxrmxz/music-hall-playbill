@@ -603,6 +603,54 @@
     .cadenza-move-boogie {
       animation: cadenzaFinaleBoogie 0.56s steps(4) infinite;
     }
+
+    /* Personalized Juror Cutscene Animations */
+    @keyframes jurorHeroFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-10px) scale(1.05); }
+    }
+    .juror-hero-float {
+      animation: jurorHeroFloat 1.2s ease-in-out infinite;
+    }
+
+    @keyframes jurorBasketBounce {
+      0%, 100% { transform: translateY(0px) scale(1, 1); }
+      35% { transform: translateY(-22px) scale(1.06, 0.96); }
+      70% { transform: translateY(4px) scale(0.95, 1.06); }
+    }
+    .juror-basket-bounce {
+      animation: jurorBasketBounce 0.68s ease-in-out infinite;
+    }
+
+    @keyframes jurorGuitarStrum {
+      0%, 100% { transform: rotate(-5deg) scale(1); }
+      50% { transform: rotate(6deg) scale(1.07); }
+    }
+    .juror-guitar-strum {
+      animation: jurorGuitarStrum 0.46s steps(2) infinite;
+    }
+
+    @keyframes jurorPawDescendSquish {
+      0% { transform: translateY(-76px) scale(1, 1); }
+      42% { transform: translateY(10px) scale(1.06, 0.96); }
+      58% { transform: translateY(18px) scale(1.15, 0.84); }
+      82% { transform: translateY(4px) scale(1.02, 1.04); }
+      100% { transform: translateY(-76px) scale(1, 1); }
+    }
+    .juror-paw-squish {
+      animation: jurorPawDescendSquish 1.15s ease-in-out infinite;
+    }
+
+    @keyframes dumplingSquishDeform {
+      0%, 40% { transform: scale(1, 1) translateY(0px); }
+      58% { transform: scale(1.36, 0.52) translateY(10px); }
+      78% { transform: scale(1.22, 0.68) translateY(7px); }
+      100% { transform: scale(1, 1) translateY(0px); }
+    }
+    .juror-dumpling-squished {
+      animation: dumplingSquishDeform 1.15s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
   </style>
 </head>
 <body class="selection:bg-brass-light selection:text-velvet-dark">
@@ -2050,7 +2098,6 @@
 
       <!-- Multi-Act Stage Floor with Backup Eighth Notes & Dancing Top-Hat Stage Cat -->
       <div class="relative h-48 sm:h-56 border-4 border-brass-light bg-gradient-to-b from-[#380612] via-[#190207] to-[#4a0d1d] flex flex-col items-center justify-end pb-4 overflow-hidden">
-        <!-- Backup Dancing Eighth Notes -->
         <div class="flex items-end justify-center gap-8 sm:gap-14 mb-1">
           <svg class="w-10 h-10 pixel-note-sprite" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
             <rect x="6" y="0" width="4" height="3" fill="#190207" />
@@ -2062,26 +2109,21 @@
             <rect x="7" y="10" width="1" height="2" fill="#190207" />
           </svg>
 
-          <!-- Lead Dancing Stage Cat -->
           <div id="cadenza-cat-dancer" class="cadenza-move-groove flex flex-col items-center">
             <span id="cadenza-move-callout" class="mb-1 bg-[#fff9e8] border-2 border-[#190207] px-2 py-0.5 font-mono text-[10px] font-bold text-[#771024]">
               ♪ TWO-STEP ♪
             </span>
             <svg class="w-24 h-24 sm:w-28 sm:h-28 drop-shadow-[0_6px_0_#190207]" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-label="Dancing pixel stage cat in a top hat">
-              <!-- Top Hat -->
               <rect x="8" y="1" width="8" height="5" fill="#190207" />
               <rect x="8" y="5" width="8" height="1" fill="#d4af37" />
               <rect x="6" y="6" width="12" height="2" fill="#190207" />
-              <!-- Cat Ears -->
               <rect x="6" y="8" width="3" height="3" fill="#f7dc7c" />
               <rect x="15" y="8" width="3" height="3" fill="#f7dc7c" />
-              <!-- Cat Head -->
               <rect x="6" y="10" width="12" height="7" fill="#f7dc7c" />
               <rect x="8" y="12" width="2" height="2" fill="#190207" />
               <rect x="14" y="12" width="2" height="2" fill="#190207" />
               <rect x="11" y="14" width="2" height="1" fill="#fb7185" />
               <rect x="10" y="15" width="4" height="1" fill="#190207" />
-              <!-- Velvet Cape & Dancing Paws -->
               <rect x="5" y="17" width="14" height="4" fill="#771024" />
               <rect x="3" y="17" width="2" height="3" fill="#f7dc7c" />
               <rect x="19" y="16" width="2" height="3" fill="#f7dc7c" />
@@ -2101,7 +2143,6 @@
           </svg>
         </div>
 
-        <!-- Stage Planks -->
         <div class="w-full h-3 bg-[#753812] border-t-2 border-[#d4af37]"></div>
       </div>
 
@@ -2116,6 +2157,48 @@
 
       <button id="btn-close-cadenza" type="button" class="pixel-btn bg-brass-base px-5 py-2 font-serifHeading text-xs font-bold text-velvet-dark cursor-pointer">
         Encore Complete • Bow
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       OVERLAY 8: PERSONALIZED JUROR TRIBUTE CUTSCENE (EIRA / RICE / FERDII / CHYLO / CASSANDRA / REDWINE / ADILELI)
+       ===================================================================== -->
+  <div id="juror-tribute-overlay" role="dialog" aria-modal="true" aria-labelledby="juror-tribute-title" class="fixed inset-0 z-[98] hidden items-center justify-center bg-[#120209]/92 p-4 overflow-hidden">
+    <canvas id="juror-tribute-canvas" class="pointer-events-none fixed inset-0 w-full h-full z-[98]" style="image-rendering: pixelated;"></canvas>
+
+    <div class="pointer-events-none absolute inset-0 overflow-hidden z-[98]" aria-hidden="true">
+      <div class="ovation-beam-left absolute -top-12 left-[18%] w-48 h-[130vh] bg-gradient-to-b from-[#fff1b8]/25 via-[#d4af37]/10 to-transparent"></div>
+      <div class="ovation-beam-right absolute -top-12 right-[18%] w-48 h-[130vh] bg-gradient-to-b from-[#fff1b8]/25 via-[#d4af37]/10 to-transparent"></div>
+    </div>
+
+    <div class="relative z-[99] pixel-box-brass pixel-corners max-w-xl w-full p-6 sm:p-7 text-center space-y-4 bg-[#240511]/95">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-brass-dark pb-2">
+        <span id="juror-tribute-code" class="font-mono text-xs font-bold text-brass-pale">★ JUROR TRIBUTE • J1 ★</span>
+        <span id="juror-tribute-scores" class="font-mono text-xs font-bold bg-velvet-crimson text-brass-pale px-2.5 py-0.5 border border-brass-light">
+          I: 6.75 (#2) • II: 7.30 (#1)
+        </span>
+      </div>
+
+      <h2 id="juror-tribute-title" class="font-display text-sm sm:text-xl text-brass-pale leading-relaxed">
+        JUROR SPOTLIGHT SHOWCASE
+      </h2>
+
+      <!-- Dedicated Animated Pixel Stage per Juror -->
+      <div id="juror-tribute-stage" class="relative h-48 sm:h-52 border-4 border-brass-light bg-gradient-to-b from-[#380612] via-[#190207] to-[#4a0d1d] flex flex-col items-center justify-center overflow-hidden px-4">
+      </div>
+
+      <div class="pixel-parchment p-3.5 space-y-1">
+        <p id="juror-tribute-tagline" class="font-serifHeading text-xs sm:text-sm font-bold text-velvet-crimson">
+          Personalized Juror Cutscene
+        </p>
+        <p id="juror-tribute-desc" class="font-mono text-xs text-parchment-ink leading-relaxed">
+          Custom sound &amp; sprite animation for our Jury of Honor.
+        </p>
+      </div>
+
+      <button id="btn-close-juror-tribute" type="button" class="pixel-btn bg-brass-base px-5 py-2 font-serifHeading text-xs font-bold text-velvet-dark cursor-pointer">
+        Back to Playbill
       </button>
     </div>
   </div>
@@ -2198,7 +2281,7 @@
         </form>
 
         <div class="flex flex-wrap items-center justify-center md:justify-end gap-3 font-mono text-xs">
-          <span id="secret-code-feedback" class="text-brass-light">Try a musical word, juror sprite motif, or hidden code...</span>
+          <span id="secret-code-feedback" class="text-brass-light">Try a musical word, juror name, or hidden code...</span>
           <span class="border border-brass-dark bg-velvet-base px-2.5 py-0.5 text-brass-pale tabular-nums">
             Secrets Discovered: <strong id="secrets-discovered-count">0</strong>
           </span>
@@ -2781,10 +2864,10 @@
       /* ---------------------------------------------------------------------
          5. JURY OF HONOR 8-BIT SPRITE FRAMES & HOPPING SCORECARDS
          --------------------------------------------------------------------- */
-      function renderJudge8BitSpriteSvg(judge) {
+      function renderJudge8BitSpriteSvg(judge, extraClass = 'w-10 h-10') {
         switch (judge.sprite) {
           case 'cat':
-            return `<svg class="w-10 h-10" viewBox="0 0 16 16" shape-rendering="crispEdges">
+            return `<svg class="${extraClass}" viewBox="0 0 16 16" shape-rendering="crispEdges">
               <rect x="3" y="2" width="2" height="3" fill="#f7dc7c"/><rect x="11" y="2" width="2" height="3" fill="#f7dc7c"/>
               <rect x="3" y="5" width="10" height="8" fill="#f7dc7c"/>
               <rect x="5" y="7" width="2" height="2" fill="#190207"/><rect x="9" y="7" width="2" height="2" fill="#190207"/>
@@ -2792,7 +2875,7 @@
               <rect x="1" y="9" width="2" height="1" fill="#fff9e8"/><rect x="13" y="9" width="2" height="1" fill="#fff9e8"/>
             </svg>`;
           case 'unicorn':
-            return `<svg class="w-10 h-10" viewBox="0 0 16 16" shape-rendering="crispEdges">
+            return `<svg class="${extraClass}" viewBox="0 0 16 16" shape-rendering="crispEdges">
               <rect x="10" y="1" width="2" height="1" fill="#fff1b8"/>
               <rect x="9" y="2" width="2" height="2" fill="#f7dc7c"/>
               <rect x="3" y="4" width="3" height="2" fill="#f43f5e"/>
@@ -2810,7 +2893,7 @@
               <rect x="9" y="14" width="2" height="1" fill="#e2e8f0"/>
             </svg>`;
           case 'chomik':
-            return `<svg class="w-10 h-10" viewBox="0 0 16 16" shape-rendering="crispEdges">
+            return `<svg class="${extraClass}" viewBox="0 0 16 16" shape-rendering="crispEdges">
               <rect x="4" y="1" width="1" height="2" fill="#ffffff"/>
               <rect x="6" y="0" width="2" height="3" fill="#ffffff"/>
               <rect x="8" y="1" width="2" height="2" fill="#ffffff"/>
@@ -2832,7 +2915,7 @@
               <rect x="9" y="14" width="3" height="1" fill="#c29b61"/>
             </svg>`;
           case 'basketball':
-            return `<svg class="w-10 h-10" viewBox="0 0 16 16" shape-rendering="crispEdges">
+            return `<svg class="${extraClass}" viewBox="0 0 16 16" shape-rendering="crispEdges">
               <rect x="4" y="3" width="8" height="10" fill="#ea580c"/>
               <rect x="3" y="4" width="10" height="8" fill="#ea580c"/>
               <rect x="4" y="4" width="1" height="8" fill="#190207"/>
@@ -2841,7 +2924,7 @@
               <rect x="3" y="7" width="10" height="2" fill="#190207"/>
             </svg>`;
           case 'cookie':
-            return `<svg class="w-10 h-10" viewBox="0 0 16 16" shape-rendering="crispEdges">
+            return `<svg class="${extraClass}" viewBox="0 0 16 16" shape-rendering="crispEdges">
               <rect x="4" y="3" width="8" height="10" fill="#d97706"/>
               <rect x="3" y="4" width="10" height="8" fill="#d97706"/>
               <rect x="5" y="5" width="2" height="2" fill="#451a03"/>
@@ -2850,7 +2933,7 @@
               <rect x="10" y="10" width="1" height="1" fill="#451a03"/>
             </svg>`;
           case 'guitar':
-            return `<svg class="w-10 h-10" viewBox="0 0 16 16" shape-rendering="crispEdges">
+            return `<svg class="${extraClass}" viewBox="0 0 16 16" shape-rendering="crispEdges">
               <rect x="11" y="1" width="3" height="2" fill="#78350f"/>
               <rect x="10" y="1" width="1" height="1" fill="#d4af37"/>
               <rect x="14" y="2" width="1" height="1" fill="#d4af37"/>
@@ -2865,7 +2948,7 @@
             </svg>`;
           case 'dumpling':
           default:
-            return `<svg class="w-10 h-10" viewBox="0 0 16 16" shape-rendering="crispEdges">
+            return `<svg class="${extraClass}" viewBox="0 0 16 16" shape-rendering="crispEdges">
               <rect x="6" y="2" width="1" height="2" fill="#ec4899"/>
               <rect x="7" y="2" width="1" height="2" fill="#facc15"/>
               <rect x="8" y="2" width="1" height="2" fill="#22c55e"/>
@@ -6310,7 +6393,8 @@
       window.__hallGalleryItems = galleryItems;
 
       /* ---------------------------------------------------------------------
-         12. INTERACTIVE COMPOSERS, KONAMI OVATION, RARE CUTSCENES & GRANDCADENZA
+         12. INTERACTIVE COMPOSERS, KONAMI OVATION, RARE CUTSCENES,
+             GRANDCADENZA & PERSONALIZED JUROR CUTSCENES
          --------------------------------------------------------------------- */
       // A. fyrlorn Sprite Frame: Mozart Sonata No. 16 in C Major, K. 545 Intro + Emotes
       const btnFyrlornSprite = document.getElementById('btn-fyrlorn-sprite');
@@ -6398,20 +6482,19 @@
         const ctx = getCtx();
         if (!ctx) return;
         const now = ctx.currentTime;
-        // Lively 3/4 Baroque-Spanish Fandango dance phrase in A minor / E Phrygian cadence
         const melody = [
-          { f: 440.00, t: 0.00, d: 0.18 }, // A4
-          { f: 523.25, t: 0.19, d: 0.18 }, // C5
-          { f: 659.25, t: 0.38, d: 0.24 }, // E5
-          { f: 587.33, t: 0.64, d: 0.16 }, // D5
-          { f: 523.25, t: 0.81, d: 0.16 }, // C5
-          { f: 493.88, t: 0.98, d: 0.28 }, // B4
-          { f: 659.25, t: 1.32, d: 0.18 }, // E5
-          { f: 783.99, t: 1.51, d: 0.18 }, // G5
-          { f: 880.00, t: 1.70, d: 0.24 }, // A5
-          { f: 783.99, t: 1.96, d: 0.16 }, // G5
-          { f: 659.25, t: 2.13, d: 0.16 }, // E5
-          { f: 659.25, t: 2.30, d: 0.38 }  // E5 cadence
+          { f: 440.00, t: 0.00, d: 0.18 },
+          { f: 523.25, t: 0.19, d: 0.18 },
+          { f: 659.25, t: 0.38, d: 0.24 },
+          { f: 587.33, t: 0.64, d: 0.16 },
+          { f: 523.25, t: 0.81, d: 0.16 },
+          { f: 493.88, t: 0.98, d: 0.28 },
+          { f: 659.25, t: 1.32, d: 0.18 },
+          { f: 783.99, t: 1.51, d: 0.18 },
+          { f: 880.00, t: 1.70, d: 0.24 },
+          { f: 783.99, t: 1.96, d: 0.16 },
+          { f: 659.25, t: 2.13, d: 0.16 },
+          { f: 659.25, t: 2.30, d: 0.38 }
         ];
         const castanetPulse = [0.00, 0.38, 0.64, 1.32, 1.70, 1.96];
 
@@ -6895,7 +6978,6 @@
           rareSymphonyCtx.clearRect(0, 0, w, h);
           const styleKey = rareActiveTheme.themeStyle || 'symphony';
 
-          // Stars / Sparks
           rareStars.forEach((s) => {
             const bright = Math.sin(rareTick * 0.08 + s.phase) > 0;
             if (styleKey === 'nocturne') {
@@ -6912,9 +6994,7 @@
             rareSymphonyCtx.fillRect(Math.round(s.x), Math.round(s.y), s.size, s.size);
           });
 
-          // Distinct Motif Layer per Rare Code
           if (styleKey === 'nocturne') {
-            // Crescent Moon in upper right
             const mx = Math.round(w * 0.82);
             const my = Math.round(h * 0.2);
             rareSymphonyCtx.fillStyle = '#fef08a';
@@ -6926,7 +7006,6 @@
             rareSymphonyCtx.arc(mx + 10, my - 5, 22, 0, Math.PI * 2);
             rareSymphonyCtx.fill();
           } else if (styleKey === 'crescendo') {
-            // Equalizer / Soundwave Bars rising from bottom
             const barCount = 22;
             const barW = Math.max(8, Math.floor(w / barCount));
             for (let b = 0; b < barCount; b++) {
@@ -6935,7 +7014,6 @@
               rareSymphonyCtx.fillRect(b * barW + 2, h - bh, barW - 4, bh);
             }
           } else if (styleKey === 'overture') {
-            // Twin Velvet Curtains framing left & right edges
             const curW = Math.min(90, Math.floor(w * 0.12));
             rareSymphonyCtx.fillStyle = 'rgba(119, 16, 36, 0.65)';
             rareSymphonyCtx.fillRect(0, 0, curW, h);
@@ -6944,7 +7022,6 @@
             rareSymphonyCtx.fillRect(curW - 4, 0, 4, h);
             rareSymphonyCtx.fillRect(w - curW, 0, 4, h);
           } else {
-            // Glowing Sheet-Music Staff Waves
             rareSymphonyCtx.strokeStyle = 'rgba(247, 220, 124, 0.22)';
             rareSymphonyCtx.lineWidth = 2;
             for (let line = 0; line < 5; line++) {
@@ -6958,7 +7035,6 @@
             }
           }
 
-          // Shooting Comets / Rising Sparks
           rareComets.forEach((c) => {
             c.x += c.vx;
             c.y += c.vy;
@@ -7132,7 +7208,326 @@
       }
       requestAnimationFrame(loopCadenzaStage);
 
-      // F. Footer Secret Codes Vault & Discovered Tracker
+      // F. Personalized Cutscenes for All 7 Jurors (J1–J7)
+      const jurorTributeOverlay = document.getElementById('juror-tribute-overlay');
+      const jurorTributeCanvas = document.getElementById('juror-tribute-canvas');
+      const jurorTributeCtx = jurorTributeCanvas ? jurorTributeCanvas.getContext('2d') : null;
+      const jurorTributeCode = document.getElementById('juror-tribute-code');
+      const jurorTributeScores = document.getElementById('juror-tribute-scores');
+      const jurorTributeTitle = document.getElementById('juror-tribute-title');
+      const jurorTributeStage = document.getElementById('juror-tribute-stage');
+      const jurorTributeTagline = document.getElementById('juror-tribute-tagline');
+      const jurorTributeDesc = document.getElementById('juror-tribute-desc');
+      const btnCloseJurorTribute = document.getElementById('btn-close-juror-tribute');
+
+      let jurorTributeActive = false;
+      let jurorTributeTick = 0;
+      let jurorTributeParticles = [];
+      let jurorTributeStyle = 'J1';
+      let jurorTributeAutoCloseTimer = null;
+
+      function playJurorThemeMusic(jCode) {
+        const ctx = getCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (jCode === 'J1') {
+          // eira: Delicate velvet cat-lullaby chime melody
+          const seq = [659.25, 783.99, 987.77, 880.00, 783.99, 659.25];
+          seq.forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            const st = now + idx * 0.16;
+            osc.frequency.setValueAtTime(f, st);
+            gain.gain.setValueAtTime(0.08, st);
+            gain.gain.exponentialRampToValueAtTime(0.001, st + 0.34);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(st);
+            osc.stop(st + 0.36);
+          });
+        } else if (jCode === 'J2') {
+          // Rice (🍚): Sparkling rainbow unicorn fanfare with 8.20 tie flourish
+          const seq = [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98];
+          seq.forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            const st = now + idx * 0.12;
+            osc.frequency.setValueAtTime(f, st);
+            gain.gain.setValueAtTime(0.085, st);
+            gain.gain.exponentialRampToValueAtTime(0.001, st + 0.28);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(st);
+            osc.stop(st + 0.3);
+          });
+        } else if (jCode === 'J3') {
+          // Ferdii: Cheeky chomik polka bounce
+          const seq = [392.00, 523.25, 392.00, 659.25, 587.33, 523.25];
+          seq.forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'square';
+            const st = now + idx * 0.13;
+            osc.frequency.setValueAtTime(f, st);
+            gain.gain.setValueAtTime(0.045, st);
+            gain.gain.exponentialRampToValueAtTime(0.001, st + 0.18);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(st);
+            osc.stop(st + 0.2);
+          });
+        } else if (jCode === 'J4') {
+          // Chylo: Bouncy court-side brass dribble cadence
+          const bounces = [0, 0.22, 0.44, 0.66, 0.88, 1.12];
+          const freqs = [220.00, 293.66, 369.99, 440.00, 587.33, 739.99];
+          bounces.forEach((bt, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freqs[idx], now + bt);
+            gain.gain.setValueAtTime(0.09, now + bt);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + bt + 0.16);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + bt);
+            osc.stop(now + bt + 0.18);
+          });
+        } else if (jCode === 'J5') {
+          // Cassandra: Sweet cookie-jar arpeggio
+          const seq = [440.00, 554.37, 659.25, 880.00, 659.25, 880.00];
+          seq.forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            const st = now + idx * 0.14;
+            osc.frequency.setValueAtTime(f, st);
+            gain.gain.setValueAtTime(0.08, st);
+            gain.gain.exponentialRampToValueAtTime(0.001, st + 0.26);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(st);
+            osc.stop(st + 0.28);
+          });
+        } else if (jCode === 'J6') {
+          // RedWine (AJ): Acoustic/electric power-chord guitar riff
+          const riff = [
+            { f: 146.83, t: 0.00, d: 0.22 },
+            { f: 220.00, t: 0.00, d: 0.22 },
+            { f: 174.61, t: 0.25, d: 0.22 },
+            { f: 261.63, t: 0.25, d: 0.22 },
+            { f: 196.00, t: 0.50, d: 0.22 },
+            { f: 293.66, t: 0.50, d: 0.22 },
+            { f: 220.00, t: 0.76, d: 0.45 },
+            { f: 329.63, t: 0.76, d: 0.45 }
+          ];
+          riff.forEach((r) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(r.f, now + r.t);
+            gain.gain.setValueAtTime(0.045, now + r.t);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + r.t + r.d);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + r.t);
+            osc.stop(now + r.t + r.d + 0.02);
+          });
+        } else {
+          // Adileli (J7): Playful squish-and-boing dumpling motif
+          const seq = [587.33, 440.00, 329.63, 659.25, 783.99, 1046.50];
+          seq.forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = idx === 2 ? 'sawtooth' : 'triangle';
+            const st = now + idx * 0.15;
+            osc.frequency.setValueAtTime(f, st);
+            gain.gain.setValueAtTime(0.075, st);
+            gain.gain.exponentialRampToValueAtTime(0.001, st + 0.24);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(st);
+            osc.stop(st + 0.26);
+          });
+        }
+      }
+
+      function buildJurorStageMarkup(judge) {
+        const spriteLarge = renderJudge8BitSpriteSvg(judge, 'w-20 h-20');
+
+        if (judge.code === 'J1') {
+          return `
+            <div class="flex flex-col items-center juror-hero-float">
+              <span class="mb-1 bg-[#fff9e8] border-2 border-[#190207] px-2 py-0.5 font-mono text-[10px] font-bold text-[#771024]">♪ PURR-FECT SCORE ♪</span>
+              ${spriteLarge}
+              <span class="mt-1 font-mono text-[11px] font-bold text-[#f7dc7c]">eira's Velvet Ballot</span>
+            </div>
+          `;
+        }
+        if (judge.code === 'J2') {
+          return `
+            <div class="flex flex-col items-center juror-hero-float">
+              <span class="mb-1 bg-[#fff9e8] border-2 border-[#190207] px-2 py-0.5 font-mono text-[10px] font-bold text-[#771024]">★ 8.20 / 8.20 TIE ★</span>
+              ${spriteLarge}
+              <span class="mt-1 font-mono text-[11px] font-bold text-[#f5d0fe]">🍚 Unicorn Symphony</span>
+            </div>
+          `;
+        }
+        if (judge.code === 'J3') {
+          return `
+            <div class="flex flex-col items-center cadenza-move-boogie">
+              <span class="mb-1 bg-[#fff9e8] border-2 border-[#190207] px-2 py-0.5 font-mono text-[10px] font-bold text-[#771024]">+3.35 COMP I LEAD!</span>
+              ${spriteLarge}
+              <span class="mt-1 font-mono text-[11px] font-bold text-[#f7dc7c]">Ferdii's Chomik Encore</span>
+            </div>
+          `;
+        }
+        if (judge.code === 'J4') {
+          return `
+            <div class="flex flex-col items-center juror-basket-bounce">
+              <div class="w-16 h-3 border-t-4 border-x-4 border-[#facc15] rounded-t-sm mb-1"></div>
+              ${spriteLarge}
+              <span class="mt-1 font-mono text-[11px] font-bold text-[#fdba74]">Chylo's Swish Shot (7.90 vs 7.75)</span>
+            </div>
+          `;
+        }
+        if (judge.code === 'J5') {
+          return `
+            <div class="flex flex-col items-center juror-hero-float">
+              <span class="mb-1 bg-[#fff9e8] border-2 border-[#190207] px-2 py-0.5 font-mono text-[10px] font-bold text-[#771024]">🍪 7.20 SWEET TIE 🍪</span>
+              ${spriteLarge}
+              <span class="mt-1 font-mono text-[11px] font-bold text-[#f7dc7c]">Cassandra's Patisserie Vote</span>
+            </div>
+          `;
+        }
+        if (judge.code === 'J6') {
+          return `
+            <div class="flex flex-col items-center juror-guitar-strum">
+              <span class="mb-1 bg-[#fff9e8] border-2 border-[#190207] px-2 py-0.5 font-mono text-[10px] font-bold text-[#771024]">♫ RIFF &amp; REDWINE ♫</span>
+              ${spriteLarge}
+              <span class="mt-1 font-mono text-[11px] font-bold text-[#fca5a5]">RedWine (AJ) Stage Riff</span>
+            </div>
+          `;
+        }
+
+        // J7: Adileli — Giant paw reaches down and squishes the colorful dumpling!
+        return `
+          <div class="relative flex flex-col items-center justify-end h-full w-full pb-2">
+            <svg class="juror-paw-squish w-16 h-14 z-20 -mb-3 drop-shadow-[0_4px_0_#190207]" viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="3" y="1" width="10" height="2" fill="#190207" />
+              <rect x="2" y="3" width="12" height="8" fill="#190207" />
+              <rect x="3" y="11" width="10" height="2" fill="#190207" />
+              <rect x="4" y="2" width="8" height="2" fill="#fff9e8" />
+              <rect x="3" y="4" width="10" height="6" fill="#fff9e8" />
+              <rect x="4" y="10" width="8" height="2" fill="#f7dc7c" />
+              <rect x="5" y="4" width="2" height="2" fill="#fb7185" />
+              <rect x="8" y="3" width="2" height="2" fill="#fb7185" />
+              <rect x="11" y="5" width="2" height="2" fill="#fb7185" />
+              <rect x="6" y="7" width="4" height="3" fill="#f43f5e" />
+            </svg>
+
+            <div class="juror-dumpling-squished z-10">
+              ${renderJudge8BitSpriteSvg(judge, 'w-20 h-20')}
+            </div>
+            <span class="mt-1 font-mono text-[11px] font-bold text-[#f9a8d4]">Adileli's Squishy Dumpling!</span>
+          </div>
+        `;
+      }
+
+      function closeJurorTributeCutscene() {
+        if (!jurorTributeOverlay) return;
+        jurorTributeActive = false;
+        if (jurorTributeAutoCloseTimer) {
+          clearTimeout(jurorTributeAutoCloseTimer);
+          jurorTributeAutoCloseTimer = null;
+        }
+        jurorTributeOverlay.classList.add('hidden');
+        jurorTributeOverlay.classList.remove('flex');
+      }
+
+      function triggerJurorTributeCutscene(judge) {
+        if (!jurorTributeOverlay || !judge) return;
+        if (jurorTributeAutoCloseTimer) clearTimeout(jurorTributeAutoCloseTimer);
+
+        jurorTributeActive = true;
+        jurorTributeTick = 0;
+        jurorTributeStyle = judge.code;
+
+        const metaMap = {
+          J1: { title: 'EIRA • VELVET CAT SERENADE', tagline: 'Graceful #1 Vote for Composition II', desc: 'eira scored Composition II at 7.30 (#1) and Composition I at 6.75 (#2).' },
+          J2: { title: '🍚 • UNICORN RAINBOW TIE', tagline: 'Highest Scores of the Evening (8.20 / 8.20)', desc: 'Rice crowned both compositions equally at 8.20 with a sparkling fanfare!' },
+          J3: { title: 'FERDII • CHOMIK POLKA BURST', tagline: 'Decisive +3.35 Margin for Composition I', desc: 'Ferdii rated Composition I at 5.15 (#1) and Composition II at 1.80 (#2).' },
+          J4: { title: 'CHYLO • COURT-SIDE BOUNCE', tagline: 'Razor-Thin +0.15 Edge for Composition I', desc: 'Chylo scored Composition I at 7.90 (#1) right past Composition II at 7.75 (#2).' },
+          J5: { title: 'CASSANDRA • COOKIE HARMONY TIE', tagline: 'Sweet 7.20 Dead-Even Ballot', desc: 'Cassandra awarded Rank 1 to both compositions with matching 7.20 scores.' },
+          J6: { title: 'REDWINE (AJ) • STAGE RIFF ENCORE', tagline: 'Guitar & Crimson Velvet Ballot', desc: 'RedWine (AJ) favored Composition I at 6.90 (#1) over Composition II at 6.35 (#2).' },
+          J7: { title: 'ADILELI • SQUISHED DUMPLING PAW', tagline: 'Bouncy Dumpling Squish & Encore!', desc: 'Adileli favored Composition I at 7.45 (#1) over Composition II at 6.90 (#2)—and got squished by a giant paw!' }
+        };
+
+        const m = metaMap[judge.code] || metaMap.J1;
+        if (jurorTributeCode) jurorTributeCode.textContent = `★ JUROR TRIBUTE • ${judge.code} ★`;
+        if (jurorTributeScores) jurorTributeScores.textContent = `I: ${judge.comp1Score.toFixed(2)} (#${judge.comp1Rank}) • II: ${judge.comp2Score.toFixed(2)} (#${judge.comp2Rank})`;
+        if (jurorTributeTitle) jurorTributeTitle.textContent = m.title;
+        if (jurorTributeTagline) jurorTributeTagline.textContent = m.tagline;
+        if (jurorTributeDesc) jurorTributeDesc.textContent = m.desc;
+        if (jurorTributeStage) jurorTributeStage.innerHTML = buildJurorStageMarkup(judge);
+
+        if (jurorTributeCanvas) {
+          jurorTributeCanvas.width = window.innerWidth;
+          jurorTributeCanvas.height = window.innerHeight;
+          const colors = ['#f7dc7c', '#f472b6', '#38bdf8', '#fb923c', '#4ade80', '#fff1b8'];
+          jurorTributeParticles = Array.from({ length: 50 }, () => ({
+            x: Math.random() * jurorTributeCanvas.width,
+            y: Math.random() * jurorTributeCanvas.height,
+            vy: (judge.code === 'J4' ? -2.4 : 1.6) + (Math.random() - 0.5) * 2.2,
+            vx: (Math.random() - 0.5) * 2,
+            size: 4 + Math.floor(Math.random() * 5),
+            color: colors[Math.floor(Math.random() * colors.length)]
+          }));
+        }
+
+        jurorTributeOverlay.classList.remove('hidden');
+        jurorTributeOverlay.classList.add('flex');
+        playJurorThemeMusic(judge.code);
+
+        jurorTributeAutoCloseTimer = setTimeout(closeJurorTributeCutscene, 5500);
+      }
+
+      if (btnCloseJurorTribute) {
+        btnCloseJurorTribute.addEventListener('click', closeJurorTributeCutscene);
+      }
+
+      function loopJurorTributeCanvas() {
+        if (jurorTributeActive && jurorTributeCanvas && jurorTributeCtx) {
+          jurorTributeTick += 1;
+          const w = jurorTributeCanvas.width;
+          const h = jurorTributeCanvas.height;
+          jurorTributeCtx.clearRect(0, 0, w, h);
+
+          jurorTributeParticles.forEach((p) => {
+            p.x += p.vx + Math.sin(jurorTributeTick * 0.05 + p.y * 0.01) * 0.8;
+            p.y += p.vy;
+            if (p.y > h + 16) p.y = -16;
+            if (p.y < -16) p.y = h + 16;
+            if (p.x > w + 16) p.x = -16;
+            if (p.x < -16) p.x = w + 16;
+
+            jurorTributeCtx.fillStyle = p.color;
+            if (jurorTributeStyle === 'J4') {
+              jurorTributeCtx.beginPath();
+              jurorTributeCtx.arc(Math.round(p.x), Math.round(p.y), p.size * 0.7, 0, Math.PI * 2);
+              jurorTributeCtx.fill();
+            } else {
+              jurorTributeCtx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+            }
+          });
+        }
+        requestAnimationFrame(loopJurorTributeCanvas);
+      }
+      requestAnimationFrame(loopJurorTributeCanvas);
+
+      // G. Footer Secret Codes Vault & Discovered Tracker
       const SECRETS_STORAGE_KEY = 'gmh_discovered_secrets_v1';
       const secretCodeForm = document.getElementById('secret-code-form');
       const secretCodeInput = document.getElementById('secret-code-input');
@@ -7292,11 +7687,9 @@
           if (foundJudge) {
             recordDiscoveredSecret(`JUDGE_${jCode}`);
             updateJudgeSpotlight(foundJudge);
-            playChime();
-            const jurySection = document.getElementById('jury-honor');
-            if (jurySection) jurySection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            triggerJurorTributeCutscene(foundJudge);
             if (secretCodeFeedback) {
-              secretCodeFeedback.textContent = `★ Juror Spotlight: ${foundJudge.name} (${foundJudge.code}) hops on stage!`;
+              secretCodeFeedback.textContent = `★ Personalized Juror Cutscene: ${foundJudge.name} (${foundJudge.code})!`;
             }
             return;
           }
